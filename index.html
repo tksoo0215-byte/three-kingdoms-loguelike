@@ -10,12 +10,10 @@
 button{font:inherit;cursor:pointer}.app{max-width:1100px;margin:auto;padding:16px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 15px}.logo{font-weight:900;letter-spacing:.12em;color:var(--gold)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
 .hero{margin:18px 0;background:linear-gradient(135deg,#514127,#211c13 60%,#17140f);border:1px solid #80683d;border-radius:15px;min-height:190px;padding:23px;position:relative;overflow:hidden}.hero:after{content:"城";position:absolute;right:20px;bottom:-55px;font-size:210px;color:#d8b56e12;font-family:serif}.hero h1{font-family:serif;font-size:32px;margin:8px 0}.hero p{color:var(--muted);margin:0;font-size:13px}.resourcebar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}.res{background:#211d15;border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center}.res b{display:block;color:var(--gold);font-size:18px}.res small{font-size:11px;color:var(--muted)}
 .layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel{background:linear-gradient(145deg,#30291d,#211d15);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:14px}.panel h2{font-family:serif;font-size:21px;margin:0 0 12px;color:var(--gold)} .castle{min-height:220px;background:linear-gradient(180deg,#33301f,#1d1b13);border:1px solid #625337;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.castle .art{font-size:78px;filter:drop-shadow(0 7px 6px #0008)}.castle .caption{position:absolute;bottom:12px;left:10px;right:10px;color:#cfc2a4;font-size:12px}
-.city-map{height:520px;position:relative;overflow:hidden;border:2px solid #8b7549;border-radius:12px;background:radial-gradient(ellipse at 50% 35%,#8a9870 0,#596b4c 55%,#394332 100%);isolation:isolate}
-.city-map:before{content:"";position:absolute;inset:5% 8%;background:repeating-linear-gradient(0deg,transparent 0 42px,#c9b995 43px 48px,transparent 49px 82px),repeating-linear-gradient(90deg,transparent 0 55px,#c9b995 56px 61px,transparent 62px 100px);opacity:.38;transform:perspective(600px) rotateX(48deg) scale(1.25);border:14px solid #8c8b70;box-shadow:0 0 0 7px #393c30,0 12px 24px #1119;z-index:-1}
-.city-map:after{content:"청 운 성";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(38px,8vw,76px);font-weight:900;letter-spacing:.2em;color:#f5e8c5;opacity:.10;white-space:nowrap;pointer-events:none}
-.map-wall{position:absolute;inset:8% 8%;border:13px ridge #aaa58a;border-radius:7px;box-shadow:inset 0 0 0 5px #4a5142,0 7px 15px #0008;pointer-events:none}
-.map-road{position:absolute;left:10%;right:10%;top:49%;height:18px;background:#c5b99a;transform:rotate(-9deg);opacity:.8;box-shadow:0 0 0 3px #746d55}
-.map-gate{position:absolute;left:43%;bottom:5%;background:#6e3528;border:2px solid #d2b779;border-radius:7px;padding:5px 17px;color:#fff2d1;font-size:12px;font-weight:900;box-shadow:0 3px 8px #0009}
+.city-map{height:clamp(500px,76svh,760px);position:relative;overflow:hidden;border:2px solid #8b7549;border-radius:12px;background:#526247 url("city-view.webp") center 53%/cover no-repeat;isolation:isolate;box-shadow:inset 0 0 0 2px #211a10,0 8px 22px #0008}
+.map-facility{position:absolute;transform:translate(-50%,-50%);min-width:76px;max-width:104px;min-height:54px;padding:5px 6px;border:1px solid #f0d18a;border-radius:9px;background:linear-gradient(145deg,#4b321fdc,#21180fef);color:#fff0cc;text-align:center;box-shadow:0 3px 10px #000b;z-index:2;backdrop-filter:blur(3px)}
+.map-facility:active,.map-facility:hover{border-color:#fff;background:#795b32f2;transform:translate(-50%,-50%) scale(1.08)}
+.map-facility .ico{display:block;font-size:21px}.map-facility b{display:block;font-size:11px}.map-facility small{font-size:9px;color:#e1cda6}
 .map-facility{position:absolute;transform:translate(-50%,-50%);min-width:86px;max-width:112px;min-height:62px;padding:6px 4px;border:2px solid #d2b779;border-radius:8px;background:linear-gradient(145deg,#59442b,#30271c);color:#fff0cc;text-align:center;box-shadow:0 4px 7px #0009;z-index:2}
 .map-facility:active,.map-facility:hover{border-color:#fff0a8;background:#775a32;transform:translate(-50%,-50%) scale(1.07)}.map-facility .ico{display:block;font-size:22px}.map-facility b{display:block;font-size:11px}.map-facility small{font-size:9px;color:#e1cda6}
 .officer-name{background:none;border:0;color:var(--gold);padding:0;font-weight:900;text-align:left;text-decoration:underline;text-underline-offset:3px}
@@ -43,16 +41,15 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
  .panel{padding:12px;margin-bottom:9px;border-radius:11px}
  .panel h2{font-size:18px;margin-bottom:9px}
  .panel .small{line-height:1.45}
- .city-map{height:clamp(390px,62svh,590px);min-height:390px;border-radius:9px}
- .map-wall{inset:8% 6%;border-width:10px}
- .map-facility{min-width:clamp(66px,19vw,82px);max-width:clamp(74px,21vw,90px);min-height:62px;padding:5px 2px;border-width:2px;border-radius:8px;touch-action:manipulation}
+ .city-map{height:clamp(500px,76svh,720px);min-height:500px;border-radius:9px;background-position:center center}
+ .map-facility{min-width:clamp(62px,17vw,76px);max-width:clamp(76px,20vw,88px);min-height:56px;padding:5px 2px;border-width:1px;border-radius:8px;touch-action:manipulation}
  .map-facility .ico{font-size:21px}.map-facility b{font-size:10px;line-height:1.2}.map-facility small{font-size:8px}
  .btn{min-height:42px;padding:10px 12px}.officer{padding:12px;gap:8px}.officer-name{font-size:16px;min-height:34px}
  .stats{grid-template-columns:repeat(3,1fr)}
  .modal{align-items:flex-end;padding:0;z-index:20}
  .dialog{width:100%;max-width:none;max-height:86svh;border-radius:17px 17px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));border-bottom:0}
  .dialog h2{font-size:20px}.dialog .row{gap:6px}
- .mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:0;right:0;bottom:0;z-index:15;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#17140ff2;border-top:1px solid #80683d;backdrop-filter:blur(12px)}
+ .mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);left:0;right:0;bottom:0;z-index:15;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#17140ff2;border-top:1px solid #80683d;backdrop-filter:blur(12px)}
  .mobile-nav button{border:0;background:transparent;color:#d8c9a9;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border-radius:8px;touch-action:manipulation}
  .mobile-nav button span{font-size:19px;line-height:1.1}.mobile-nav button:active{background:#57452a;color:#ffe5a7}
  footer{padding-bottom:8px!important}
@@ -62,22 +59,22 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 </style>
 </head>
 <body><div class="app">
-<header class="top"><div class="logo">三國 · ROGUELIKE</div><div class="tag">PRE-ALPHA 0.7 · 영지 운영</div></header>
+<header class="top"><div class="logo">三國 · ROGUELIKE</div><div class="tag">PRE-ALPHA 1.0 · 영지 운영</div></header>
 <section class="hero"><div class="tag">나의 영지</div><h1>북방의 작은 성, 천하를 꿈꾸다</h1><p>성을 발전시키고 장수를 육성하라. 출진할 때마다 달라지는 20개의 전장을 돌파하라.</p></section>
 <div class="resourcebar" id="resources"></div>
 <div class="layout">
 <main>
-<section class="panel" id="home"><div class="sectionhead" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 10px"><h2 style="margin:0">청운성 · 영지 전경</h2><button class="btn secondary" style="padding:6px 10px;font-size:11px" onclick="showTreasury()">재화</button></div><p class="small">성 안의 시설을 선택하면 해당 활동 메뉴가 열립니다.</p><div class="city-map" id="cityMap"><div class="map-wall"></div><div class="map-road"></div><div class="map-gate">성문</div></div></section>
+<section class="panel" id="home"><div class="sectionhead" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 10px"><h2 style="margin:0">청운성 · 영지 전경</h2><button class="btn secondary" style="padding:6px 10px;font-size:11px" onclick="showTreasury()">재화</button></div><p class="small">성벽 안에 배치된 건물을 직접 눌러 활동을 시작하세요.</p><div class="city-map" id="cityMap"><div class="map-wall"></div><div class="map-road"></div><div class="map-gate">성문</div></div></section>
 <section class="panel" id="expedition"><h2>출진 명령 · 성문</h2><p class="small">20개 웨이브를 돌파하라. 5·10·15번째에는 관문 수비 장수, 마지막에는 적의 성이 등장한다.</p><div class="row"><span class="pill">진행: 20 웨이브</span><span class="pill">관문: 5 / 10 / 15</span><span class="pill">최종 성: 20</span></div><div style="margin-top:12px" class="row"><button class="btn" onclick="openBattle()">전투 출진</button><span class="small" id="battleHint">현재 원정 준비 완료</span></div></section>
 </main>
 <aside>
 <section class="panel" id="generals"><h2>장수 관리</h2><div id="officers"></div><div class="small">능력치·특성 경험치는 전투 최종 승리 시 획득합니다. 훈련은 별도 경험치를 제공합니다.</div></section>
-<section class="panel" id="stamina"><h2>장수별 행동력</h2><p class="small">각 장수는 행동력 최대 100을 보유하며, 5분마다 1씩 회복합니다. 모든 행동력은 장수별로 따로 차감됩니다.</p><div id="apRoster"></div><label class="small" for="actingOfficer">일반 행동 수행 장수</label><select id="actingOfficer" onchange="selectedOfficer=Number(this.value)" style="width:100%;margin-top:6px;padding:10px;background:#19170f;color:#f1e7cf;border:1px solid #55472d;border-radius:7px"></select><p class="small" id="apTimer">다음 회복까지 계산 중</p></section>
+
 <section class="panel" id="records"><h2>영지 기록</h2><div class="log" id="log"></div></section>
 </aside></div>
 <footer class="small" style="text-align:center;padding:12px">현재 버전은 브라우저에서 동작하는 프로토타입입니다. 계정·서버 동기화 없이 이 기기에 저장됩니다.</footer>
 </div>
-<nav class="mobile-nav" aria-label="주요 메뉴"><button onclick="goSection('home')"><span>🏯</span>영지</button><button onclick="goSection('expedition')"><span>⚔️</span>출진</button><button onclick="goSection('generals')"><span>👥</span>장수</button><button onclick="goSection('stamina')"><span>⚡</span>행동력</button><button onclick="goSection('records')"><span>📜</span>기록</button></nav>
+<nav class="mobile-nav" aria-label="주요 메뉴"><button onclick="goSection('home')"><span>🏯</span>영지</button><button onclick="goSection('expedition')"><span>⚔️</span>출진</button><button onclick="goSection('generals')"><span>👥</span>장수</button><button onclick="goSection('records')"><span>📜</span>기록</button></nav>
 <div class="modal" id="modal"><div class="dialog"><div class="row" style="justify-content:space-between"><h2 id="modalTitle">시설</h2><button class="btn secondary" onclick="closeModal()">닫기</button></div><div id="modalBody"></div></div></div>
 <script>
 const defaults={
@@ -111,9 +108,9 @@ let selectedOfficer=0;
 const resourceNames={food:"식량",wood:"목재",iron:"철",stone:"석재",gold:"금화",silver:"은화"};
 const productionBase={food:20,wood:12,iron:8,stone:6};
 const facilities=[
- ["🌾","농장","식량 생산","food",18,24],["🪓","벌목장","목재 생산","wood",39,18],["⛏️","철광산","철 생산","iron",66,22],["🪨","채석장","석재 생산","stone",82,42],
- ["⚒️","병기 제작","무기·방어구",null,22,53],["🪖","병사 관리","병력 편성",null,48,70],["🏯","사관청","장수 등용",null,67,48],["🏘️","내정","영지 발전",null,42,35],
- ["🎯","훈련장","장수 성장",null,25,76],["💎","보물상","구매·판매",null,78,70],["🚪","성문","출진 명령",null,50,91]
+ ["🌾","농장","식량 생산","food",23,48],["🪓","벌목장","목재 생산","wood",73,24],["⛏️","철광산","철 생산","iron",82,57],["🪨","채석장","석재 생산","stone",77,75],
+ ["⚒️","병기 제작","무기·방어구",null,28,73],["🪖","병사 관리","병력 편성",null,50,78],["🏯","사관청","장수 등용",null,51,48],["🏘️","내정","영지 발전",null,49,30],
+ ["🎯","훈련장","장수 성장",null,30,58],["💎","보물상","구매·판매",null,68,65],["🚪","성문","출진 명령",null,50,91]
 ];
 function save(){localStorage.setItem("skrl-save",JSON.stringify(s));render()}
 function log(t){s.logs.unshift(new Date().toLocaleString()+" · "+t);s.logs=s.logs.slice(0,30)}
@@ -152,12 +149,8 @@ function hourlyRates(){
 function render(){
  recover();
  document.getElementById("resources").innerHTML=[["금화",s.gold],["은화",s.silver],["식량",s.food],["목재",s.wood],["철",s.iron],["석재",s.stone]].map(x=>`<div class="res"><b>${x[1]}</b><small>${x[0]}</small></div>`).join("");
- document.getElementById("cityMap").innerHTML='<div class="map-wall"></div><div class="map-road"></div><div class="map-gate">성문</div>'+facilities.map((f,i)=>`<button class="map-facility" style="left:${f[4]}%;top:${f[5]}%" onclick="facility(${i})"><span class="ico">${f[0]}</span><b>${f[1]}</b><small>${f[3]&&productionBase[f[3]]?"Lv."+s.buildings[f[3]]:f[2]}</small></button>`).join("");
- document.getElementById("officers").innerHTML=s.officers.length?s.officers.map((o,i)=>`<div class="officer"><div><button class="officer-name" onclick="officerDetail(${i})">${o.name}</button> <span class="pill">${o.role}</span><small>통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]}</small><div class="small">특성: ${o.trait} · 경험치 ${o.traitExp}</div></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join(""):'<p class="small">아직 등용한 장수가 없습니다. 사관청에서 인재를 찾아보세요.</p>';
- document.getElementById("apRoster").innerHTML=s.officers.length?s.officers.map(o=>`<div class="officer"><div style="flex:1"><strong>${o.name}</strong><div class="small">${o.ap} / 100</div><div class="bar"><i style="width:${o.ap}%"></i></div></div></div>`).join(""):'<p class="small">등용한 장수가 없습니다.</p>';
- document.getElementById("actingOfficer").innerHTML=s.officers.map((o,i)=>`<option value="${i}" ${i===selectedOfficer?"selected":""}>${o.name} (행동력 ${o.ap}/100)</option>`).join("");
- const actor=s.officers[selectedOfficer];let left=actor?300000-(Date.now()-actor.apStamp):0;
- document.getElementById("apTimer").textContent=!actor?"사관청에서 첫 장수를 등용하세요.":actor.ap>=100?"선택한 장수의 행동력이 가득 찼습니다.":`${actor.name}의 다음 행동력 회복까지 ${Math.max(0,Math.ceil(left/60000))}분`;
+ document.getElementById("cityMap").innerHTML=facilities.map((f,i)=>`<button class="map-facility" style="left:${f[4]}%;top:${f[5]}%" onclick="facility(${i})"><span class="ico">${f[0]}</span><b>${f[1]}</b><small>${f[3]&&productionBase[f[3]]?"Lv."+s.buildings[f[3]]:f[2]}</small></button>`).join("");
+ document.getElementById("officers").innerHTML=s.officers.length?s.officers.map((o,i)=>`<div class="officer"><div style="flex:1"><button class="officer-name" onclick="officerDetail(${i})">${o.name}</button> <span class="pill">${o.role}</span><small>통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]}</small><div class="small">특성: ${o.trait} · 경험치 ${o.traitExp}</div><div class="small">개별 개별 행동력 ${o.ap}/100</div><div class="bar"><i style="width:${o.ap}%"></i></div></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join(""):'<p class="small">아직 등용한 장수가 없습니다. 사관청에서 인재를 찾아보세요.</p>';
  document.getElementById("log").innerHTML=s.logs.map(x=>`<div>${x}</div>`).join("");
 }
 function openModal(title,body){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").classList.add("show")}
@@ -166,7 +159,7 @@ function goSection(id){const el=document.getElementById(id);if(el)el.scrollIntoV
 function officerDetail(i){
  const o=s.officers[i];if(!o)return;
  const statNames=["통솔","무력","지력","정치","매력"],stats=o.stats.map((v,j)=>`<div class="wave"><b>${statNames[j]}</b><strong>${v}</strong></div>`).join("");
- openModal(`${o.name} · 장수 상세 정보`,`<div class="row"><span class="pill">${o.role}</span><span class="pill">행동력 ${o.ap}/100</span></div><h3 style="color:var(--gold)">능력치</h3>${stats}<h3 style="color:var(--gold)">특성 및 성장</h3><p>전투 지휘 특성: <b>${o.trait}</b></p><p>전투 지휘 경험치: ${o.traitExp}</p><p>능력 경험치: ${o.exp.join(" / ")}</p><p class="small">병과 운용 경험치는 전투 참여를 통해 성장합니다.</p><button class="btn" onclick="closeModal();train(${i})">이 장수 훈련</button>`);
+ openModal(`${o.name} · 장수 상세 정보`,`<div class="row"><span class="pill">${o.role}</span><span class="pill">개별 행동력 ${o.ap}/100</span></div><h3 style="color:var(--gold)">능력치</h3>${stats}<h3 style="color:var(--gold)">특성 및 성장</h3><p>전투 지휘 특성: <b>${o.trait}</b></p><p>전투 지휘 경험치: ${o.traitExp}</p><p>능력 경험치: ${o.exp.join(" / ")}</p><p class="small">병과 운용 경험치는 전투 참여를 통해 성장합니다.</p><button class="btn" onclick="closeModal();train(${i})">이 장수 훈련</button>`);
 }
 function showTreasury(){
  const rates=hourlyRates(),labels=["gold","silver","food","wood","iron","stone"];
@@ -190,13 +183,13 @@ function facility(i){
  }
  const bodies=[
  "", "", "", "",
- `<p>목재 30, 철 20, 행동력 5가 필요합니다.</p><button class="btn" onclick="makeWeapon()">병기 5개 제작</button><p class="small">보유 병기: ${s.weapons}</p>`,
+ `<p>목재 30, 철 20, 선택한 장수의 개별 행동력 5가 필요합니다.</p><button class="btn" onclick="makeWeapon()">병기 5개 제작</button><p class="small">보유 병기: ${s.weapons}</p>`,
  `<p>가용 ${s.soldiers.ready} · 부상 ${s.soldiers.wounded} · 전사 ${s.soldiers.dead}</p><button class="btn" onclick="recruit()">병사 100명 모집 (식량 250·은화 5)</button>`,
  `<p>사관을 요청한 장수들이 머무는 곳입니다. 후보 중 한 명을 금화로 등용할 수 있습니다.</p>${s.candidates.map((o,i)=>`<div class="officer"><div><b>${o.name}</b><small>${o.role} · 통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]}<br>특성: ${o.trait}</small></div><button class="btn" onclick="hireCandidate(${i})">등용 · 금화 30</button></div>`).join("")||'<p class="small">현재 사관을 요청한 후보가 없습니다.</p>'}`,
- `<p>내정으로 영지를 발전시킵니다. 금화 10, 은화 10, 행동력 10이 필요합니다.</p><button class="btn" onclick="develop()">영지 발전</button><p class="small">현재 영지 레벨: ${s.level}</p>`,
+ `<p>내정으로 영지를 발전시킵니다. 금화 10, 은화 10, 수행 장수의 개별 행동력 10이 필요합니다.</p><button class="btn" onclick="develop()">영지 발전</button><p class="small">현재 영지 레벨: ${s.level}</p>`,
  `<p>장수를 훈련시켜 능력치별 경험치를 쌓습니다. 훈련받는 장수의 행동력 10이 필요합니다.</p>${s.officers.map((o,i)=>`<div class="officer"><div><b>${o.name}</b><small>능력 경험치: ${o.exp.join(" / ")}</small></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join("")}`,
- `<p>보물 구매·판매는 장수의 행동력을 사용합니다.</p><button class="btn" onclick="buyTreasure()">보물 구매 (금화 150)</button><button class="btn secondary" onclick="sellTreasure()">보물 판매 (+75 금화)</button>`,
- `<p>20개 웨이브를 모두 클리어하면 금화와 은화를 보상으로 받습니다.</p><button class="btn" onclick="closeModal();openBattle()">20웨이브 원정 출진 (장수 행동력 20)</button>`
+ `<p>보물 구매·판매는 선택한 장수의 개별 행동력을 사용합니다.</p><button class="btn" onclick="buyTreasure()">보물 구매 (금화 150)</button><button class="btn secondary" onclick="sellTreasure()">보물 판매 (+75 금화)</button>`,
+ `<p>20개 웨이브를 모두 클리어하면 금화와 은화를 보상으로 받습니다.</p><button class="btn" onclick="closeModal();openBattle()">20웨이브 원정 출진 (지휘 장수 행동력 20)</button>`
  ];
  openModal(f[1],bodies[i]);
 }
