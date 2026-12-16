@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17140f">
-<title>삼국 로그라이크</title>
+<title>삼국 로그라이크 PRE-ALPHA 1.1</title>
 <style>
 :root{--bg:#17150f;--panel:#242016;--panel2:#30291c;--line:#55472d;--gold:#d8b56e;--cream:#f1e7cf;--muted:#b7aa8e;--red:#b95b4d;--green:#6d9b70;--blue:#7596b8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#453720 0,#1b1811 48%,#11100c 100%);color:var(--cream);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
 button{font:inherit;cursor:pointer}.app{max-width:1100px;margin:auto;padding:16px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 15px}.logo{font-weight:900;letter-spacing:.12em;color:var(--gold)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
 .hero{margin:18px 0;background:linear-gradient(135deg,#514127,#211c13 60%,#17140f);border:1px solid #80683d;border-radius:15px;min-height:190px;padding:23px;position:relative;overflow:hidden}.hero:after{content:"城";position:absolute;right:20px;bottom:-55px;font-size:210px;color:#d8b56e12;font-family:serif}.hero h1{font-family:serif;font-size:32px;margin:8px 0}.hero p{color:var(--muted);margin:0;font-size:13px}.resourcebar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}.res{background:#211d15;border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center}.res b{display:block;color:var(--gold);font-size:18px}.res small{font-size:11px;color:var(--muted)}
 .layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel{background:linear-gradient(145deg,#30291d,#211d15);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:14px}.panel h2{font-family:serif;font-size:21px;margin:0 0 12px;color:var(--gold)} .castle{min-height:220px;background:linear-gradient(180deg,#33301f,#1d1b13);border:1px solid #625337;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.castle .art{font-size:78px;filter:drop-shadow(0 7px 6px #0008)}.castle .caption{position:absolute;bottom:12px;left:10px;right:10px;color:#cfc2a4;font-size:12px}
-.city-map{height:clamp(500px,76svh,760px);position:relative;overflow:hidden;border:2px solid #8b7549;border-radius:12px;background:#526247 url("city-view.webp") center 53%/cover no-repeat;isolation:isolate;box-shadow:inset 0 0 0 2px #211a10,0 8px 22px #0008}
+.city-map{height:clamp(500px,76svh,760px);position:relative;overflow:hidden;border:2px solid #8b7549;border-radius:12px;background:#526247;isolation:isolate;box-shadow:inset 0 0 0 2px #211a10,0 8px 22px #0008}
+.city-map{background:#526247;}
+.city-map:before{content:"";position:absolute;inset:-28%;background:url("city-view.webp") center 53%/cover no-repeat;transform:rotate(-45deg) scale(1.18);z-index:-1;}
 .map-facility{position:absolute;transform:translate(-50%,-50%);min-width:76px;max-width:104px;min-height:54px;padding:5px 6px;border:1px solid #f0d18a;border-radius:9px;background:linear-gradient(145deg,#4b321fdc,#21180fef);color:#fff0cc;text-align:center;box-shadow:0 3px 10px #000b;z-index:2;backdrop-filter:blur(3px)}
 .map-facility:active,.map-facility:hover{border-color:#fff;background:#795b32f2;transform:translate(-50%,-50%) scale(1.08)}
 .map-facility .ico{display:block;font-size:21px}.map-facility b{display:block;font-size:11px}.map-facility small{font-size:9px;color:#e1cda6}
@@ -56,10 +58,22 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 }
 @media(min-width:761px){.mobile-nav{display:none}}
 
+
+.battle-stage{height:220px;border:1px solid #8a7040;border-radius:10px;overflow:hidden;background:linear-gradient(#8994a0 0%,#c5aa78 48%,#51422d 49%,#2b2419 100%);position:relative;margin:10px 0}
+.battle-stage canvas{width:100%;height:100%;display:block}
+.effect-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.effect-card{background:#211c13;border:1px solid #76613b;color:var(--cream);border-radius:9px;padding:12px;text-align:left;min-height:76px}
+.effect-card.selected{border:2px solid var(--gold);background:#554225}
+.effect-card b{display:block;color:var(--gold);margin-bottom:4px}
+.effect-card small{color:var(--muted);line-height:1.35}
+.statline{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.statline .wave{display:block;text-align:center;padding:8px 2px}
+@media(max-width:600px){.battle-stage{height:190px}.effect-grid{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body><div class="app">
-<header class="top"><div class="logo">三國 · ROGUELIKE</div><div class="tag">PRE-ALPHA 1.0 · 영지 운영</div></header>
+<header class="top"><div class="logo">三國 · ROGUELIKE</div><div class="tag">PRE-ALPHA 1.1 · 전투·성장 개선</div></header>
 <section class="hero"><div class="tag">나의 영지</div><h1>북방의 작은 성, 천하를 꿈꾸다</h1><p>성을 발전시키고 장수를 육성하라. 출진할 때마다 달라지는 20개의 전장을 돌파하라.</p></section>
 <div class="resourcebar" id="resources"></div>
 <div class="layout">
@@ -150,12 +164,13 @@ function render(){
  recover();
  document.getElementById("resources").innerHTML=[["금화",s.gold],["은화",s.silver],["식량",s.food],["목재",s.wood],["철",s.iron],["석재",s.stone]].map(x=>`<div class="res"><b>${x[1]}</b><small>${x[0]}</small></div>`).join("");
  document.getElementById("cityMap").innerHTML=facilities.map((f,i)=>`<button class="map-facility" style="left:${f[4]}%;top:${f[5]}%" onclick="facility(${i})"><span class="ico">${f[0]}</span><b>${f[1]}</b><small>${f[3]&&productionBase[f[3]]?"Lv."+s.buildings[f[3]]:f[2]}</small></button>`).join("");
- document.getElementById("officers").innerHTML=s.officers.length?s.officers.map((o,i)=>`<div class="officer"><div style="flex:1"><button class="officer-name" onclick="officerDetail(${i})">${o.name}</button> <span class="pill">${o.role}</span><small>통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]}</small><div class="small">특성: ${o.trait} · 경험치 ${o.traitExp}</div><div class="small">개별 개별 행동력 ${o.ap}/100</div><div class="bar"><i style="width:${o.ap}%"></i></div></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join(""):'<p class="small">아직 등용한 장수가 없습니다. 사관청에서 인재를 찾아보세요.</p>';
+ document.getElementById("officers").innerHTML=s.officers.length?s.officers.map((o,i)=>`<div class="officer"><div style="flex:1"><button class="officer-name" onclick="officerDetail(${i})">${o.name}</button> <span class="pill">${o.role}</span><small>통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]} · 정치 ${o.stats[3]} · 매력 ${o.stats[4]}</small><div class="small">특성: ${o.trait} · 경험치 ${o.traitExp}</div><div class="small">능력치: 통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]} · 정치 ${o.stats[3]} · 매력 ${o.stats[4]}</div><div class="small">개별 행동력 ${o.ap}/100</div><div class="bar"><i style="width:${o.ap}%"></i></div></div><div class="row"><button class="btn secondary" onclick="selectOfficer(${i})">${selectedOfficer===i?"지휘 선택됨":"지휘 선택"}</button><button class="btn secondary" onclick="train(${i})">훈련</button></div></div>`).join(""):'<p class="small">아직 등용한 장수가 없습니다. 사관청에서 인재를 찾아보세요.</p>';
  document.getElementById("log").innerHTML=s.logs.map(x=>`<div>${x}</div>`).join("");
 }
 function openModal(title,body){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").classList.add("show")}
 function closeModal(){document.getElementById("modal").classList.remove("show")}
 function goSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+function selectOfficer(i){if(!s.officers[i])return;selectedOfficer=i;save();}
 function officerDetail(i){
  const o=s.officers[i];if(!o)return;
  const statNames=["통솔","무력","지력","정치","매력"],stats=o.stats.map((v,j)=>`<div class="wave"><b>${statNames[j]}</b><strong>${v}</strong></div>`).join("");
@@ -185,9 +200,9 @@ function facility(i){
  "", "", "", "",
  `<p>목재 30, 철 20, 선택한 장수의 개별 행동력 5가 필요합니다.</p><button class="btn" onclick="makeWeapon()">병기 5개 제작</button><p class="small">보유 병기: ${s.weapons}</p>`,
  `<p>가용 ${s.soldiers.ready} · 부상 ${s.soldiers.wounded} · 전사 ${s.soldiers.dead}</p><button class="btn" onclick="recruit()">병사 100명 모집 (식량 250·은화 5)</button>`,
- `<p>사관을 요청한 장수들이 머무는 곳입니다. 후보 중 한 명을 금화로 등용할 수 있습니다.</p>${s.candidates.map((o,i)=>`<div class="officer"><div><b>${o.name}</b><small>${o.role} · 통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]}<br>특성: ${o.trait}</small></div><button class="btn" onclick="hireCandidate(${i})">등용 · 금화 30</button></div>`).join("")||'<p class="small">현재 사관을 요청한 후보가 없습니다.</p>'}`,
+ `<p>사관을 요청한 장수들이 머무는 곳입니다. 후보 중 한 명을 금화로 등용할 수 있습니다.</p>${s.candidates.map((o,i)=>`<div class="officer"><div><b>${o.name}</b><small>${o.role} · 통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]} · 정치 ${o.stats[3]} · 매력 ${o.stats[4]}<br>특성: ${o.trait}</small></div><button class="btn" onclick="hireCandidate(${i})">등용 · 금화 30</button></div>`).join("")||'<p class="small">현재 사관을 요청한 후보가 없습니다.</p>'}`,
  `<p>내정으로 영지를 발전시킵니다. 금화 10, 은화 10, 수행 장수의 개별 행동력 10이 필요합니다.</p><button class="btn" onclick="develop()">영지 발전</button><p class="small">현재 영지 레벨: ${s.level}</p>`,
- `<p>장수를 훈련시켜 능력치별 경험치를 쌓습니다. 훈련받는 장수의 행동력 10이 필요합니다.</p>${s.officers.map((o,i)=>`<div class="officer"><div><b>${o.name}</b><small>능력 경험치: ${o.exp.join(" / ")}</small></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join("")}`,
+ `<p>장수를 훈련시켜 선택한 능력치의 경험치를 쌓습니다. 훈련받는 장수의 행동력 10이 필요합니다.</p>${s.officers.map((o,i)=>`<div class="officer"><div><b>${o.name}</b><small>능력 경험치: ${o.exp.join(" / ")}</small></div><div class="row"><button class="btn secondary" onclick="selectOfficer(${i})">${selectedOfficer===i?"지휘 선택됨":"지휘 선택"}</button><button class="btn secondary" onclick="train(${i})">훈련</button></div></div>`).join("")}`,
  `<p>보물 구매·판매는 선택한 장수의 개별 행동력을 사용합니다.</p><button class="btn" onclick="buyTreasure()">보물 구매 (금화 150)</button><button class="btn secondary" onclick="sellTreasure()">보물 판매 (+75 금화)</button>`,
  `<p>20개 웨이브를 모두 클리어하면 금화와 은화를 보상으로 받습니다.</p><button class="btn" onclick="closeModal();openBattle()">20웨이브 원정 출진 (지휘 장수 행동력 20)</button>`
  ];
@@ -201,19 +216,128 @@ function makeWeapon(){if(s.wood<30||s.iron<20)return alert("자원이 부족합�
 function recruit(){if(s.food<250||s.silver<5)return alert("식량 또는 은화가 부족합니다.");if(!spend(5))return;s.food-=250;s.silver-=5;s.soldiers.ready+=100;log("병사 100명 모집");save();facility(5)}
 function hireCandidate(i){if(s.gold<30)return alert("금화가 부족합니다.");const c=s.candidates[i];if(!c)return;s.gold-=30;s.officers.push({...c,exp:[0,0,0,0,0],ap:100,apStamp:Date.now()});s.candidates.splice(i,1);selectedOfficer=s.officers.length-1;log(`${c.name}을(를) 금화 30으로 등용했습니다.`);save();facility(6)}
 function develop(){if(s.gold<10||s.silver<10)return alert("금화 또는 은화가 부족합니다.");if(!spend(10))return;s.gold-=10;s.silver-=10;s.level++;log("영지 레벨이 "+s.level+"로 상승");save();facility(7)}
-function train(i){if(!s.officers[i])return;if(!spend(10,i))return;let o=s.officers[i],k=Math.floor(Math.random()*5);o.exp[k]+=10;o.traitExp+=2;let names=["통솔","무력","지력","정치","매력"];log(`${o.name} 훈련: ${names[k]} 경험치 +10, 특성 경험치 +2`);save();if(document.getElementById("modal").classList.contains("show"))facility(8)}
+function train(i){
+ const o=s.officers[i];if(!o)return;
+ const names=["통솔","무력","지력","정치","매력"];
+ openModal(`${o.name} · 능력치 훈련`,`<p class="small">올릴 능력치를 직접 선택하세요. 훈련 1회당 해당 능력치 경험치 10을 획득합니다. 행동력 10 소모.</p><div class="effect-grid">${names.map((n,k)=>`<button class="effect-card" onclick="applyTraining(${i},${k})"><b>${n}</b><small>현재 능력치 ${o.stats[k]} · 경험치 ${o.exp[k]||0}</small></button>`).join("")}</div>`);
+}
+function applyTraining(i,k){
+ const o=s.officers[i];if(!o)return;if(!spend(10,i))return;
+ o.exp[k]=(o.exp[k]||0)+10;
+ if(o.exp[k]>=100){o.exp[k]-=100;o.stats[k]++;log(`${o.name} ${["통솔","무력","지력","정치","매력"][k]} 능력치 +1`);}
+ o.traitExp=(o.traitExp||0)+2;
+ log(`${o.name} 훈련: ${["통솔","무력","지력","정치","매력"][k]} 경험치 +10`);
+ save();train(i);
+}
 function buyTreasure(){if(s.gold<150)return alert("금화가 부족합니다.");if(!spend(3))return;s.gold-=150;s.treasure=(s.treasure||0)+1;log("보물 1개 구매");save();facility(9)}
 function sellTreasure(){if(!s.treasure)return alert("판매할 보물이 없습니다.");if(!spend(2))return;s.treasure--;s.gold+=75;log("보물 1개 판매");save();facility(9)}
 let run=null;
-function openBattle(){if(!s.officers.length)return alert("먼저 사관청에서 장수를 한 명 이상 등용해야 합니다.");if(!spend(20))return;run={wave:1,party:Math.min(s.soldiers.ready,100),wins:0,commander:selectedOfficer};log(s.officers[selectedOfficer].name+" 지휘로 원정 출진: 행동력 20 소모");save();battleView()}
-function battleView(){let w=run.wave,gate=[5,10,15].includes(w),boss=w===20;openModal("원정 · 웨이브 "+w,`<div class="row"><span class="pill">${gate?"관문 수비 장수":boss?"최종 성":"일반 전투"}</span><span class="pill">지휘 장수 ${s.officers[run.commander].name}</span><span class="pill">아군 병력 ${run.party}</span></div><div class="wave"><div><b>${boss?"적의 본성":gate?"관문 수비대":"적군 선봉"}</b><div class="small">${boss?"최종 보스전":gate?"적 장수가 등장합니다.":"전투를 진행합니다."}</div></div><b>${w} / 20</b></div><p class="small">20웨이브 완전 클리어 시에만 금화·은화와 장수 경험치를 획득합니다.</p><div class="row"><button class="btn" onclick="resolveWave()">전투 실행</button><button class="btn secondary" onclick="retreat()">후퇴</button></div>`)}
-function resolveWave(){
- let w=run.wave,power=run.party*1.2+s.weapons*1.8+s.officers.reduce((a,o)=>a+o.stats[1]*.2,0),enemy=45+w*7+([5,10,15].includes(w)?45:0)+(w===20?100:0),win=power+Math.random()*45>=enemy,losses=Math.max(2,Math.floor(Math.random()*(w>10?13:8))+2);
- if(!win){let dead=Math.floor(losses*.4);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);log(`${w}웨이브 패배. 병사 ${losses}명 손실`);run=null;save();openModal("원정 실패",`<p>전투에서 패배했습니다. 병사 ${losses}명이 손실되었습니다. 금화와 은화 보상은 지급되지 않습니다.</p><button class="btn" onclick="closeModal()">확인</button>`);return}
- run.wins++;run.party=Math.max(0,run.party-losses);let dead=Math.floor(losses*.2);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);log(`${w}웨이브 승리. 병사 손실 ${losses}명`);
- if(w===20){const goldReward=120,silverReward=200;s.gold+=goldReward;s.silver+=silverReward;s.officers.forEach(o=>{for(let i=0;i<5;i++)o.exp[i]+=15;o.traitExp+=20});run=null;log(`20웨이브 완전 클리어 보상: 금화 +${goldReward}, 은화 +${silverReward}`);save();openModal("원정 완전 승리!",`<p>20개 웨이브를 모두 돌파했습니다!</p><p><b>금화 +${goldReward} · 은화 +${silverReward}</b></p><p>참전 장수의 능력 경험치 +15, 특성 경험치 +20을 획득했습니다.</p><button class="btn" onclick="closeModal()">영지로 돌아가기</button>`);return}
- run.wave++;save();battleView();
+const generalEffectPool=[
+ {name:"공격 강화",desc:"아군 병사 공격력 +8%",kind:"attack"},
+ {name:"견고한 진형",desc:"아군 병사 방어력 +8%",kind:"defense"},
+ {name:"전술 간파",desc:"전투 승리 판정 보정 +5",kind:"tactic"},
+ {name:"전리품 확보",desc:"이번 원정 최종 보상 +5%",kind:"reward"}
+];
+const branchEffectPool=[
+ {name:"보병 돌격",desc:"보병 공격력 +8%",kind:"infantry"},
+ {name:"장창 진형",desc:"보병 방어력 +8%",kind:"infantry"},
+ {name:"밀집 대형",desc:"보병 피해 감소 +5%",kind:"infantry"},
+ {name:"전열 교대",desc:"보병 전투력 +6%",kind:"infantry"},
+ {name:"숙련된 보병",desc:"보병 공격 속도 +5%",kind:"infantry"}
+];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function openBattle(){
+ if(!s.officers.length)return alert("먼저 사관청에서 장수를 한 명 이상 등용해야 합니다.");
+ if(!s.officers[selectedOfficer])selectedOfficer=0;
+ if(!spend(20,selectedOfficer))return;
+ run={wave:1,party:Math.min(s.soldiers.ready,100),wins:0,commander:selectedOfficer,branch:"보병",effects:[],phase:"fight"};
+ log(s.officers[selectedOfficer].name+" 지휘로 원정 출진: 해당 장수 행동력 20 소모");save();battleView();
 }
+function battleCanvas(){
+ const canvas=document.getElementById("battleCanvas");if(!canvas)return;
+ const ctx=canvas.getContext("2d"),w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;
+ const start=performance.now();
+ function frame(now){
+  if(!document.getElementById("battleCanvas"))return;
+  ctx.clearRect(0,0,w,h);
+  // distant hills, battlefield and banners
+  ctx.fillStyle="#9caa9d";ctx.fillRect(0,0,w,h*.48);
+  ctx.fillStyle="#65735a";ctx.beginPath();ctx.moveTo(0,h*.48);ctx.lineTo(w*.18,h*.22);ctx.lineTo(w*.36,h*.48);ctx.lineTo(w*.58,h*.18);ctx.lineTo(w*.82,h*.48);ctx.lineTo(w,h*.27);ctx.lineTo(w,h*.55);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#68533a";ctx.fillRect(0,h*.52,w,h*.48);
+  for(let i=0;i<5;i++){ctx.fillStyle=i%2?"#9a342b":"#d8c18a";ctx.fillRect(w*(.08+i*.18),h*.27,5,h*.27);ctx.fillStyle=i%2?"#c24b3c":"#ead9ad";ctx.beginPath();ctx.moveTo(w*(.08+i*.18)+5,h*.27);ctx.lineTo(w*(.08+i*.18)+34,h*.33);ctx.lineTo(w*(.08+i*.18)+5,h*.39);ctx.fill();}
+  const t=(now-start)/1000;
+  for(let side=0;side<2;side++)for(let i=0;i<9;i++){
+   const x=(side===0?w*.12:w*.67)+(i%3)*w*.055+Math.sin(t*2+i)*7;
+   const y=h*.58+Math.floor(i/3)*h*.105+Math.sin(t*4+i)*3;
+   ctx.fillStyle=side===0?"#b6c5ce":"#a94b3e";ctx.beginPath();ctx.arc(x,y-14,8,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle=side===0?"#344d64":"#59251f";ctx.fillRect(x-6,y-7,12,22);
+   ctx.strokeStyle="#2b2118";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-4,y+14);ctx.lineTo(x-8,y+24);ctx.moveTo(x+4,y+14);ctx.lineTo(x+8,y+24);ctx.stroke();
+   ctx.strokeStyle="#d9d0b7";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+5,y-4);ctx.lineTo(x+16+Math.sin(t*8+i)*4,y-25);ctx.stroke();
+  }
+  ctx.fillStyle="#241b12";ctx.font="bold 22px sans-serif";ctx.fillText("청운군",w*.12,h*.17);ctx.fillText("적군",w*.78,h*.17);
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+function battleView(){
+ if(!run)return;
+ const w=run.wave,gate=[5,10,15].includes(w),boss=w===20;
+ openModal("원정 · 웨이브 "+w,`<div class="row"><span class="pill">${gate?"관문 수비 장수":boss?"최종 성":"일반 전투"}</span><span class="pill">지휘 장수 ${s.officers[run.commander].name}</span><span class="pill">아군 병력 ${run.party}</span></div>
+ <div class="battle-stage"><canvas id="battleCanvas"></canvas></div>
+ <div class="wave"><div><b>${boss?"적의 본성":gate?"관문 수비대":"적군 선봉"}</b><div class="small">${boss?"최종 보스전":gate?"적 장수가 등장합니다.":"전투를 진행합니다."}</div></div><b>${w} / 20</b></div>
+ <p class="small">누적 효과: ${run.effects.length?run.effects.map(x=>x.name).join(" · "):"없음"}</p>
+ <p class="small">20웨이브 완전 클리어 시에만 보상 및 전투 지휘 특성 경험치를 획득합니다.</p>
+ <div class="row"><button class="btn" onclick="resolveWave()">전투 실행</button><button class="btn secondary" onclick="retreat()">후퇴</button></div>`);
+ battleCanvas();
+}
+function resolveWave(){
+ if(!run||run.phase!=="fight")return;
+ let w=run.wave;
+ let bonus=run.effects.reduce((n,e)=>n+(e.kind==="attack"?8:e.kind==="tactic"?5:0),0);
+ let power=run.party*1.2+s.weapons*1.8+s.officers[run.commander].stats[1]*.2+bonus;
+ let enemy=45+w*7+([5,10,15].includes(w)?45:0)+(w===20?100:0);
+ let win=power+Math.random()*45>=enemy;
+ let losses=Math.max(2,Math.floor(Math.random()*(w>10?13:8))+2);
+ if(!win){
+  let dead=Math.floor(losses*.4);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);
+  log(`${w}웨이브 패배. 병사 ${losses}명 손실`);run=null;save();
+  openModal("원정 실패",`<p>전투에서 패배했습니다. 병사 ${losses}명이 손실되었습니다. 보상은 지급되지 않습니다.</p><button class="btn" onclick="closeModal()">확인</button>`);return;
+ }
+ run.wins++;run.party=Math.max(0,run.party-losses);
+ let dead=Math.floor(losses*.2);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);
+ log(`${w}웨이브 승리. 병사 손실 ${losses}명`);
+ if(w===20){
+  const goldReward=120,silverReward=200;s.gold+=goldReward;s.silver+=silverReward;
+  const commander=s.officers[run.commander];commander.traitExp=(commander.traitExp||0)+20;
+  run=null;log(`20웨이브 완전 클리어 보상: 금화 +${goldReward}, 은화 +${silverReward}`);save();
+  openModal("원정 완전 승리!",`<p>20개 웨이브를 모두 돌파했습니다!</p><p><b>금화 +${goldReward} · 은화 +${silverReward}</b></p><p>지휘 장수의 전투 지휘 특성 경험치 +20을 획득했습니다.</p><button class="btn" onclick="closeModal()">영지로 돌아가기</button>`);return;
+ }
+ run.wave++;
+ // Milestone auto-effects are granted before the next wave, filtered to this expedition's branch.
+ if([5,10,15,20].includes(run.wave)){
+  const count=run.wave===20?5:3;
+  const pool=[...generalEffectPool,...branchEffectPool];
+  shuffle(pool).slice(0,count).forEach(e=>run.effects.push(e));
+  log(`${run.wave}웨이브 돌입: 무작위 효과 ${count}개 자동 획득`);
+ }
+ run.phase="general";run.generalOptions=shuffle(generalEffectPool).slice(0,4);run.generalSelected=[];
+ save();effectSelectionView();
+}
+function effectSelectionView(){
+ if(!run)return;
+ if(run.phase==="general"){
+  const cards=run.generalOptions.map((e,i)=>`<button class="effect-card ${run.generalSelected.includes(i)?"selected":""}" onclick="toggleEffect(${i})"><b>${e.name}</b><small>${e.desc}</small></button>`).join("");
+  openModal("승리 보상 · 일반 효과 선택",`<p>서로 다른 효과 계열 2개를 선택하세요. 선택 전에는 다음 단계로 넘어갈 수 없습니다.</p><div class="effect-grid">${cards}</div><p class="small">선택: ${run.generalSelected.length} / 2</p><button class="btn" onclick="confirmGeneral()" ${run.generalSelected.length===2?"":"disabled"}>다음 · 병과 효과 선택</button>`);
+ }else if(run.phase==="branch"){
+  const opts=run.branchOptions||(run.branchOptions=shuffle(branchEffectPool).slice(0,5));
+  const cards=opts.map((e,i)=>`<button class="effect-card ${run.branchSelected.includes(i)?"selected":""}" onclick="toggleBranchEffect(${i})"><b>${e.name}</b><small>${e.desc}</small></button>`).join("");
+  openModal("승리 보상 · 보병 효과 선택",`<p>출진 병과(${run.branch}) 효과 5개 중 서로 다른 2개를 선택하세요.</p><div class="effect-grid">${cards}</div><p class="small">선택: ${run.branchSelected.length} / 2</p><button class="btn" onclick="confirmBranch()" ${run.branchSelected.length===2?"":"disabled"}>선택 완료 · 다음 웨이브</button>`);
+ }
+}
+function toggleEffect(i){if(!run||run.phase!=="general")return;const a=run.generalSelected;if(a.includes(i))a.splice(a.indexOf(i),1);else if(a.length<2)a.push(i);effectSelectionView()}
+function confirmGeneral(){if(!run||run.generalSelected.length!==2)return;run.generalSelected.forEach(i=>run.effects.push(run.generalOptions[i]));run.phase="branch";run.branchSelected=[];run.branchOptions=shuffle(branchEffectPool).slice(0,5);effectSelectionView()}
+function toggleBranchEffect(i){if(!run||run.phase!=="branch")return;const a=run.branchSelected;if(a.includes(i))a.splice(a.indexOf(i),1);else if(a.length<2)a.push(i);effectSelectionView()}
+function confirmBranch(){if(!run||run.branchSelected.length!==2)return;run.branchSelected.forEach(i=>run.effects.push(run.branchOptions[i]));run.phase="fight";save();battleView()}
 function retreat(){log("원정에서 후퇴했습니다.");run=null;closeModal();save()}
 accrueProduction();processSalary();render();
 setInterval(tick,10000);
