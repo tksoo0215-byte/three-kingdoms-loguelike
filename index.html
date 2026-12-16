@@ -8,7 +8,7 @@
 :root{--bg:#17150f;--panel:#242016;--panel2:#30291c;--line:#55472d;--gold:#d8b56e;--cream:#f1e7cf;--muted:#b7aa8e;--red:#b95b4d;--green:#6d9b70;--blue:#7596b8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#453720 0,#1b1811 48%,#11100c 100%);color:var(--cream);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
 button{font:inherit;cursor:pointer}.app{max-width:1100px;margin:auto;padding:16px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 15px}.logo{font-weight:900;letter-spacing:.12em;color:var(--gold)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
-.hero{margin:18px 0;background:linear-gradient(135deg,#514127,#211c13 60%,#17140f);border:1px solid #80683d;border-radius:15px;min-height:190px;padding:23px;position:relative;overflow:hidden}.hero:after{content:"城";position:absolute;right:20px;bottom:-55px;font-size:210px;color:#d8b56e12;font-family:serif}.hero h1{font-family:serif;font-size:32px;margin:8px 0}.hero p{color:var(--muted);margin:0;font-size:13px}.resourcebar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.res{background:#211d15;border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center}.res b{display:block;color:var(--gold);font-size:18px}.res small{font-size:11px;color:var(--muted)}
+.hero{margin:18px 0;background:linear-gradient(135deg,#514127,#211c13 60%,#17140f);border:1px solid #80683d;border-radius:15px;min-height:190px;padding:23px;position:relative;overflow:hidden}.hero:after{content:"城";position:absolute;right:20px;bottom:-55px;font-size:210px;color:#d8b56e12;font-family:serif}.hero h1{font-family:serif;font-size:32px;margin:8px 0}.hero p{color:var(--muted);margin:0;font-size:13px}.resourcebar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}.res{width:100%;cursor:pointer;color:var(--cream);font:inherit;background:#211d15;border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center}.res b{display:block;color:var(--gold);font-size:18px}.res small{font-size:11px;color:var(--muted)}
 .layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel{background:linear-gradient(145deg,#30291d,#211d15);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:14px}.panel h2{font-family:serif;font-size:21px;margin:0 0 12px;color:var(--gold)}.castle{min-height:220px;background:linear-gradient(180deg,#33301f,#1d1b13);border:1px solid #625337;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.castle .art{font-size:78px;filter:drop-shadow(0 7px 6px #0008)}.castle .caption{position:absolute;bottom:12px;left:10px;right:10px;color:#cfc2a4;font-size:12px}
 .facilities{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.facility{border:1px solid #55472d;background:#211d15;border-radius:9px;padding:12px 6px;text-align:center;color:var(--cream);min-height:86px}.facility:active,.facility:hover{border-color:var(--gold);background:#3a3020}.facility .ico{font-size:23px;display:block;margin-bottom:5px}.facility b{font-size:12px}.facility small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.stat{background:#19170f;border-radius:7px;padding:8px 3px;text-align:center}.stat b{display:block;color:var(--gold)}.stat small{font-size:10px;color:var(--muted)}
@@ -16,13 +16,13 @@ button{font:inherit;cursor:pointer}.app{max-width:1100px;margin:auto;padding:16p
 .log{background:#15130e;border:1px solid #443a28;border-radius:8px;padding:10px;min-height:75px;max-height:160px;overflow:auto;font-size:12px;color:#c9bea6}.log div{padding:3px 0;border-bottom:1px solid #ffffff0a}
 .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px;z-index:10}.modal.show{display:flex}.dialog{width:min(650px,100%);max-height:90vh;overflow:auto;background:#252015;border:1px solid var(--gold);border-radius:14px;padding:18px}.dialog h2{color:var(--gold);margin:0 0 12px;font-family:serif}.wave{display:flex;justify-content:space-between;align-items:center;padding:11px;background:#19170f;border-radius:8px;margin:8px 0}.pill{border:1px solid #74603a;border-radius:20px;padding:4px 8px;font-size:11px;color:var(--gold)}
 .nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.nav button{flex:1;min-width:95px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.facilities{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:27px}.resourcebar{grid-template-columns:repeat(5,1fr);gap:5px}.res{padding:7px 2px}.res b{font-size:15px}.res small{font-size:9px}.app{padding:12px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.facilities{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:27px}.resourcebar{grid-template-columns:repeat(3,1fr);gap:5px}.res{padding:7px 2px}.res b{font-size:15px}.res small{font-size:9px}.app{padding:12px}}
 </style>
 </head>
 <body><div class="app">
-<header class="top"><div class="logo">三國 · ROGUELIKE</div><div class="tag">PRE-ALPHA 0.2 · 영지 운영</div></header>
+<header class="top"><div class="logo">三國 · ROGUELIKE</div><div class="tag">PRE-ALPHA 0.5 · 경제 시스템</div></header>
 <section class="hero"><div class="tag">나의 영지</div><h1>북방의 작은 성, 천하를 꿈꾸다</h1><p>성을 발전시키고 장수를 육성하라. 출진할 때마다 달라지는 20개의 전장을 돌파하라.</p></section>
-<div class="resourcebar" id="resources"></div>
+<div class="resourcebar" id="resources"></div><div class="small" style="text-align:right;margin-top:-7px">자원을 누르면 생산·소비 현황을 확인할 수 있습니다.</div>
 <div class="layout">
 <main>
 <section class="panel"><h2>영지 전경</h2><div class="castle"><div><div class="art">🏯</div><b id="castleName">청운성</b></div><div class="caption">성문을 열고 전장으로 출진할 수 있습니다.</div></div>
@@ -32,52 +32,144 @@ button{font:inherit;cursor:pointer}.app{max-width:1100px;margin:auto;padding:16p
 </main>
 <aside>
 <section class="panel"><h2>장수 관리</h2><div id="officers"></div><div class="small">능력치·특성 경험치는 전투 최종 승리 시 획득합니다. 훈련은 별도 경험치를 제공합니다.</div></section>
-<section class="panel"><h2>행동력</h2><div class="row" style="justify-content:space-between"><b><span id="ap">10</span> / 10</b><span class="small">5분마다 1 회복</span></div><div class="bar"><i id="apbar" style="width:100%"></i></div><p class="small" id="apTimer">다음 회복까지 계산 중</p></section>
+<section class="panel"><h2>행동력</h2><div class="row" style="justify-content:space-between"><b><span id="ap">100</span> / 100</b><span class="small">5분마다 1 회복</span></div><div class="bar"><i id="apbar" style="width:100%"></i></div><p class="small" id="apTimer">다음 회복까지 계산 중</p></section>
 <section class="panel"><h2>영지 기록</h2><div class="log" id="log"></div></section>
 </aside></div>
 <footer class="small" style="text-align:center;padding:12px">현재 버전은 브라우저에서 동작하는 프로토타입입니다. 계정·서버 동기화 없이 이 기기에 저장됩니다.</footer>
 </div>
 <div class="modal" id="modal"><div class="dialog"><div class="row" style="justify-content:space-between"><h2 id="modalTitle">시설</h2><button class="btn secondary" onclick="closeModal()">닫기</button></div><div id="modalBody"></div></div></div>
 <script>
-const defaults={gold:500,food:300,wood:300,iron:200,stone:150,ap:10,apStamp:Date.now(),officers:[{name:"관우",role:"맹장",stats:[88,96,75,62,90],exp:[0,0,0,0,0],trait:"무신의 기개",traitExp:0},{name:"조운",role:"기병장",stats:[91,92,82,70,88],exp:[0,0,0,0,0],trait:"백전불패",traitExp:0}],soldiers:{ready:100,wounded:0,dead:0},weapons:20,level:1,logs:["영지 운영을 시작했습니다."]};
-let s;try{s=JSON.parse(localStorage.getItem("skrl-save"))||defaults}catch(e){s=defaults}
-const facilities=[["💰","资源","재화 생산"],["⚒️","병기 제작","무기·방어구"],["🪖","병사 관리","병력 편성"],["🧑‍✈️","장수 관리","모집·관리"],["🏘️","내정","영지 발전"],["🎯","훈련장","장수 성장"],["💎","보물상","구매·판매"],["🚪","성문","출진 명령"]];
-function save(){localStorage.setItem("skrl-save",JSON.stringify(s));render()}
-function log(t){s.logs.unshift(new Date().toLocaleTimeString()+" · "+t);s.logs=s.logs.slice(0,20)}
-function recover(){let now=Date.now(),passed=Math.floor((now-s.apStamp)/300000);if(passed>0){s.ap=Math.min(10,s.ap+passed);s.apStamp+=passed*300000}}
-function spend(n=1){recover();if(s.ap<n){alert("행동력이 부족합니다. 5분마다 1 회복됩니다.");return false}s.ap-=n;return true}
-function render(){recover();document.getElementById("resources").innerHTML=[["금",s.gold],["식량",s.food],["목재",s.wood],["철",s.iron],["석재",s.stone]].map(x=>`<div class="res"><b>${x[1]}</b><small>${x[0]}</small></div>`).join("");
-document.getElementById("facilities").innerHTML=facilities.map((f,i)=>`<button class="facility" onclick="facility(${i})"><span class="ico">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></button>`).join("");
-document.getElementById("officers").innerHTML=s.officers.map((o,i)=>`<div class="officer"><div><strong>${o.name} <span class="pill">${o.role}</span></strong><small>통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]}</small><div class="small">특성: ${o.trait} · 경험치 ${o.traitExp}</div></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join("");
-document.getElementById("ap").textContent=s.ap;document.getElementById("apbar").style.width=(s.ap*10)+"%";let left=300000-(Date.now()-s.apStamp);document.getElementById("apTimer").textContent=s.ap>=10?"행동력이 가득 찼습니다.":`다음 회복까지 ${Math.max(0,Math.ceil(left/60000))}분`;
-document.getElementById("log").innerHTML=s.logs.map(x=>`<div>${x}</div>`).join("");}
+const STORAGE_KEY="skrl-save";
+const now=()=>Date.now();
+const defaults={
+  gold:100,silver:1000,food:300,wood:300,iron:200,stone:150,
+  ap:100,apStamp:now(),officers:[],
+  soldiers:{ready:100,wounded:0,dead:0},weapons:20,level:1,
+  facilities:{farm:1,lumber:1,ironworks:1,quarry:1},
+  lastEconomyAt:now(),lastWageAt:now(),logs:["새로운 영지 운영을 시작했습니다."]
+};
+let s;
+try {
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved && saved.economyVersion===1) s={...defaults,...saved,facilities:{...defaults.facilities,...(saved.facilities||{})}};
+  else if(saved) {
+    // 이전 프로토타입 저장 데이터는 게임 진행 정보 일부를 보존하되,
+    // 경제 규칙과 시작 장수/행동력은 새 규칙으로 전환한다.
+    s={...defaults,...saved,gold:100,silver:1000,ap:100,apStamp:now(),officers:[],
+      facilities:{...defaults.facilities},lastEconomyAt:now(),lastWageAt:now(),
+      soldiers:saved.soldiers||defaults.soldiers,economyVersion:1};
+    s.logs=["새 경제 시스템으로 전환했습니다. 시작 재화와 장수 데이터가 새 규칙에 맞게 초기화되었습니다.",...(saved.logs||[])].slice(0,20);
+  } else s={...defaults};
+} catch(e) { s={...defaults}; }
+s.economyVersion=1;
+const facilityDefs=[
+  ["🌾","농장","식량 생산","farm","food",20],
+  ["🪓","벌목장","목재 생산","lumber","wood",10],
+  ["⚒️","제철소","철 생산","ironworks","iron",5],
+  ["🪨","채석장","석재 생산","quarry","stone",5]
+];
+const facilities=[["💰","자원 시설","생산·업그레이드"],["⚒️","병기 제작","무기·방어구"],["🪖","병사 관리","병력 편성"],["🧑‍✈️","장수 관리","모집·관리"],["🏘️","내정","영지 발전"],["🎯","훈련장","장수 성장"],["💎","보물상","구매·판매"],["🚪","성문","출진 명령"]];
+const resourceNames={gold:"금화",silver:"은화",food:"식량",wood:"목재",iron:"철",stone:"석재"};
+const wageInterval=12*60*60*1000, productionInterval=5*60*1000;
+function save(){s.economyVersion=1;localStorage.setItem(STORAGE_KEY,JSON.stringify(s));render()}
+function log(t){s.logs.unshift(new Date().toLocaleTimeString()+" · "+t);s.logs=s.logs.slice(0,30)}
+function recover(){
+  const t=now(), passed=Math.floor((t-(s.apStamp||t))/300000);
+  if(passed>0){s.ap=Math.min(100,(s.ap||0)+passed);s.apStamp+=passed*300000;}
+}
+function productionTick(count){
+  for(const f of facilityDefs)s[f[4]]+=(s.facilities[f[3]]||1)*f[5]*count;
+}
+function settleEconomy(){
+  const t=now();
+  if(!s.lastEconomyAt)s.lastEconomyAt=t;
+  const ticks=Math.floor((t-s.lastEconomyAt)/productionInterval);
+  if(ticks>0){productionTick(ticks);s.lastEconomyAt+=ticks*productionInterval;}
+  if(!s.lastWageAt)s.lastWageAt=t;
+  const periods=Math.floor((t-s.lastWageAt)/wageInterval);
+  if(periods>0){
+    const officerCost=s.officers.length*5*periods;
+    const soldierCost=Math.ceil((s.soldiers.ready+s.soldiers.wounded)*periods/100);
+    const foodCost=Math.ceil((s.soldiers.ready+s.soldiers.wounded)*5*periods/100);
+    if(s.gold>=officerCost)s.gold-=officerCost;
+    else if(officerCost>0)log("금화 부족으로 장수 급여를 전액 지급하지 못했습니다.");
+    if(s.silver>=soldierCost)s.silver-=soldierCost;
+    else if(soldierCost>0)log("은화 부족으로 병사 급여를 전액 지급하지 못했습니다.");
+    if(s.food>=foodCost)s.food-=foodCost;
+    else if(foodCost>0)log("식량 부족으로 병사 유지비를 전액 지불하지 못했습니다.");
+    if(officerCost||soldierCost||foodCost)log(`12시간 유지비 정산 · 장수 ${officerCost}금, 병사 ${soldierCost}은, 식량 ${foodCost}`);
+    s.lastWageAt+=periods*wageInterval;
+  }
+}
+function spendAP(n=1){recover();if(s.ap<n){alert("행동력이 부족합니다. 5분마다 1 회복됩니다.");return false;}s.ap-=n;return true;}
+function render(){
+  settleEconomy();recover();
+  const keys=["gold","silver","food","wood","iron","stone"];
+  document.getElementById("resources").innerHTML=keys.map(k=>`<button class="res" onclick="showResource('${k}')"><b>${Math.floor(s[k])}</b><small>${resourceNames[k]}</small></button>`).join("");
+  document.getElementById("facilities").innerHTML=facilities.map((f,i)=>`<button class="facility" onclick="facility(${i})"><span class="ico">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></button>`).join("");
+  document.getElementById("officers").innerHTML=s.officers.length?s.officers.map((o,i)=>`<div class="officer"><div><strong>${o.name} <span class="pill">${o.role}</span></strong><small>통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]}</small><div class="small">특성: ${o.trait} · 경험치 ${o.traitExp}</div></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join(""):'<p class="small">현재 등용한 장수가 없습니다. 사관청에서 장수를 모집할 수 있습니다.</p>';
+  document.getElementById("ap").textContent=s.ap;
+  document.getElementById("apbar").style.width=(s.ap)+"%";
+  const left=300000-(now()-s.apStamp);
+  document.getElementById("apTimer").textContent=s.ap>=100?"행동력이 가득 찼습니다.":`다음 회복까지 ${Math.max(0,Math.ceil(left/60000))}분`;
+  document.getElementById("log").innerHTML=s.logs.map(x=>`<div>${x}</div>`).join("");
+}
 function openModal(title,body){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").classList.add("show")}
 function closeModal(){document.getElementById("modal").classList.remove("show")}
+function showResource(k){
+  settleEconomy();
+  const prod=facilityDefs.find(f=>f[4]===k);
+  let detail="";
+  if(prod) detail=`<p>생산량: 5분마다 <b>${(s.facilities[prod[3]]||1)*prod[5]}</b> ${resourceNames[k]} (레벨 ${s.facilities[prod[3]]||1})</p>`;
+  else if(k==="gold")detail=`<p>주요 사용처: 장수 등용·급여 및 시설 업그레이드. 생산시설은 없으며 원정 보상으로 획득합니다.</p>`;
+  else if(k==="silver")detail=`<p>주요 사용처: 병사 모집·급여 및 시설 업그레이드. 생산시설은 없으며 원정 보상으로 획득합니다.</p>`;
+  else if(k==="food")detail=`<p>소비: 병사 모집 및 12시간마다 병사 100명당 식량 5.</p>`;
+  openModal(resourceNames[k],`<div class="wave"><b>현재 보유량</b><b>${Math.floor(s[k])}</b></div>${detail}<p class="small">자원 생산과 유지비는 게임 접속 중뿐 아니라 재접속 시 경과 시간도 정산합니다.</p>`);
+}
+function upgradeCost(level){return {food:100*level,wood:100*level,iron:50*level,stone:50*level,silver:10*level,gold:2*level};}
+function canPay(cost){return Object.entries(cost).every(([k,v])=>s[k]>=v);}
+function costText(cost){return Object.entries(cost).map(([k,v])=>`${resourceNames[k]} ${v}`).join(" · ");}
+function upgradeFacility(key){
+  const f=facilityDefs.find(x=>x[3]===key);if(!f)return;
+  const lv=s.facilities[key]||1,cost=upgradeCost(lv);
+  if(!canPay(cost)){alert("업그레이드 재화가 부족합니다.");return;}
+  for(const [k,v] of Object.entries(cost))s[k]-=v;
+  s.facilities[key]=lv+1;log(`${f[1]} 레벨 ${lv+1} 업그레이드`);save();facility(0);
+}
 function facility(i){let bodies=[
-`<p>영지의 재화를 생산합니다. 행동력 1을 사용합니다.</p><div class="row"><button class="btn" onclick="produce('food')">식량 +80</button><button class="btn" onclick="produce('wood')">목재 +60</button><button class="btn" onclick="produce('iron')">철 +40</button><button class="btn" onclick="produce('stone')">석재 +30</button></div>`,
-`<p>병기를 제작합니다. 목재 30, 철 20, 행동력 1이 필요합니다.</p><button class="btn" onclick="makeWeapon()">병기 5개 제작</button><p class="small">보유 병기: ${s.weapons}</p>`,
-`<p>병력 상태를 확인합니다.</p><div class="stats"><div class="stat"><b>${s.soldiers.ready}</b><small>가용 병사</small></div><div class="stat"><b>${s.soldiers.wounded}</b><small>부상</small></div><div class="stat"><b>${s.soldiers.dead}</b><small>전사</small></div></div><button class="btn" style="margin-top:12px" onclick="recruit()">병사 20명 모집 (식량 50·금 50)</button>`,
-`<p>장수 명단과 능력치를 관리합니다.</p>${s.officers.map(o=>`<div class="officer"><div><b>${o.name}</b><small>${o.role} · 특성 ${o.trait} (${o.traitExp} EXP)</small></div></div>`).join("")}<button class="btn" onclick="recruitOfficer()">장수 모집 (금 200·행동력 2)</button>`,
-`<p>내정으로 영지를 발전시킵니다. 행동력 1과 금 100이 필요합니다.</p><button class="btn" onclick="develop()">영지 발전</button><p class="small">현재 영지 레벨: ${s.level}</p>`,
-`<p>장수를 훈련시켜 능력치별 경험치를 쌓습니다. 행동력 1이 필요합니다.</p>${s.officers.map((o,i)=>`<div class="officer"><div><b>${o.name}</b><small>통솔 ${o.exp[0]} / 무력 ${o.exp[1]} / 지력 ${o.exp[2]} / 정치 ${o.exp[3]} / 매력 ${o.exp[4]}</small></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join("")}`,
-`<p>보물은 장수에게 장착하는 장비입니다. 상점 기능은 시제품입니다.</p><button class="btn" onclick="buyTreasure()">보물 구매 (금 150)</button><button class="btn secondary" onclick="sellTreasure()">보물 판매 (+75금)</button><p class="small">보물은 다음 단계에서 장수별 장착 슬롯으로 확장합니다.</p>`,
+`<p>네 곳의 생산시설이 5분마다 자동으로 자원을 생산합니다. 시설 레벨이 높을수록 생산량이 증가합니다.</p>${facilityDefs.map(f=>{let lv=s.facilities[f[3]]||1,c=upgradeCost(lv);return `<div class="officer"><div><strong>${f[0]} ${f[1]} <span class="pill">레벨 ${lv}</span></strong><small>5분마다 ${lv*f[5]} ${resourceNames[f[4]]}</small><div class="small">다음 업그레이드: ${costText(c)}</div></div><button class="btn secondary" onclick="upgradeFacility('${f[3]}')">업그레이드</button></div>`}).join("")}<p class="small">생산 주기: 5분 · 업그레이드 비용은 현재 시설 레벨에 비례합니다.</p>`,
+`<p>병기를 제작합니다. 목재 30, 철 20이 필요합니다.</p><button class="btn" onclick="makeWeapon()">병기 5개 제작</button><p class="small">보유 병기: ${s.weapons}</p>`,
+`<p>병력 상태를 확인합니다.</p><div class="stats"><div class="stat"><b>${s.soldiers.ready}</b><small>정상 병사</small></div><div class="stat"><b>${s.soldiers.wounded}</b><small>부상</small></div><div class="stat"><b>${s.soldiers.dead}</b><small>사망</small></div></div><button class="btn" style="margin-top:12px" onclick="recruit()">병사 100명 모집 (식량 250·은화 5)</button>`,
+`<p>장수 명단과 능력치를 관리합니다.</p>${s.officers.map(o=>`<div class="officer"><div><b>${o.name}</b><small>${o.role} · 특성 ${o.trait} (${o.traitExp} EXP)</small></div></div>`).join("")||'<p class="small">등용 가능한 장수가 방문하기를 기다리고 있습니다. 현재는 기본 장수 후보를 통해 등용할 수 있습니다.</p>'}<button class="btn" onclick="recruitOfficer()">장수 모집 (금화 20)</button>`,
+`<p>내정으로 영지를 발전시킵니다. 금화 100이 필요합니다.</p><button class="btn" onclick="develop()">영지 발전</button><p class="small">현재 영지 레벨: ${s.level}</p>`,
+`<p>장수를 훈련시켜 능력치별 경험치를 쌓습니다.</p>${s.officers.map((o,i)=>`<div class="officer"><div><b>${o.name}</b><small>통솔 ${o.exp[0]} / 무력 ${o.exp[1]} / 지력 ${o.exp[2]} / 정치 ${o.exp[3]} / 매력 ${o.exp[4]}</small></div><button class="btn secondary" onclick="train(${i})">훈련</button></div>`).join("")||'<p class="small">훈련할 장수가 없습니다.</p>'}`,
+`<p>보물은 장수에게 장착하는 장비입니다. 상점 기능은 시제품입니다.</p><button class="btn" onclick="buyTreasure()">보물 구매 (금화 150)</button><button class="btn secondary" onclick="sellTreasure()">보물 판매 (+75 금화)</button><p class="small">보물은 다음 단계에서 장수별 장착 슬롯으로 확장합니다.</p>`,
 `<p>성문에서 원정을 시작합니다.</p><button class="btn" onclick="closeModal();openBattle()">20웨이브 원정 출진</button>`];
-openModal(facilities[i][1],bodies[i])}
-function produce(type){if(!spend())return;let n={food:80,wood:60,iron:40,stone:30}[type];s[type]+=n;log(`${type} ${n} 생산`);save();facility(0)}
-function makeWeapon(){if(!spend()||s.wood<30||s.iron<20){alert("자원이 부족합니다.");return} s.wood-=30;s.iron-=20;s.weapons+=5;log("병기 5개 제작");save();facility(1)}
-function recruit(){if(s.food<50||s.gold<50||!spend())return;s.food-=50;s.gold-=50;s.soldiers.ready+=20;log("병사 20명 모집");save();facility(2)}
-function recruitOfficer(){if(s.gold<200||!spend(2))return;s.gold-=200;s.officers.push({name:"신규 장수",role:"신임 장수",stats:[60,60,60,60,60],exp:[0,0,0,0,0],trait:"성장 가능성",traitExp:0});log("신규 장수를 모집했습니다.");save();facility(3)}
-function develop(){if(s.gold<100||!spend())return;s.gold-=100;s.level++;log("영지 레벨이 "+s.level+"로 상승");save();facility(4)}
-function train(i){if(!spend())return;let o=s.officers[i],k=Math.floor(Math.random()*5);o.exp[k]+=10;o.traitExp+=2;let names=["통솔","무력","지력","정치","매력"];log(`${o.name} 훈련: ${names[k]} 경험치 +10, 특성 경험치 +2`);save();if(document.getElementById("modal").classList.contains("show"))facility(5)}
-function buyTreasure(){if(s.gold<150)return alert("금이 부족합니다.");s.gold-=150;s.treasure=(s.treasure||0)+1;log("보물 1개 구매");save();facility(6)}
+  openModal(facilities[i][1],bodies[i]);
+}
+function makeWeapon(){if(s.wood<30||s.iron<20){alert("자원이 부족합니다.");return;}s.wood-=30;s.iron-=20;s.weapons+=5;log("병기 5개 제작");save();facility(1)}
+function recruit(){if(s.food<250||s.silver<5){alert("식량 또는 은화가 부족합니다.");return;}s.food-=250;s.silver-=5;s.soldiers.ready+=100;log("병사 100명 모집");save();facility(2)}
+const candidateNames=["관우","조운","張飛","황충","초선","제갈량"];
+function recruitOfficer(){
+  const cost=20;if(s.gold<cost){alert("금화가 부족합니다.");return;}
+  s.gold-=cost;const name=candidateNames[Math.floor(Math.random()*candidateNames.length)];
+  s.officers.push({name,role:"등용 장수",stats:[60,60,60,60,60],exp:[0,0,0,0,0],trait:"잠재력",traitExp:0});
+  log(`${name} 장수를 등용했습니다.`);save();facility(3);
+}
+function develop(){if(s.gold<100){alert("금화가 부족합니다.");return;}s.gold-=100;s.level++;log("영지 레벨이 "+s.level+"로 상승");save();facility(4)}
+function train(i){if(!spendAP())return;let o=s.officers[i],k=Math.floor(Math.random()*5);o.exp[k]+=10;o.traitExp+=2;let names=["통솔","무력","지력","정치","매력"];log(`${o.name} 훈련: ${names[k]} 경험치 +10, 특성 경험치 +2`);save();if(document.getElementById("modal").classList.contains("show"))facility(5)}
+function buyTreasure(){if(s.gold<150)return alert("금화가 부족합니다.");s.gold-=150;s.treasure=(s.treasure||0)+1;log("보물 1개 구매");save();facility(6)}
 function sellTreasure(){if(!s.treasure)return alert("판매할 보물이 없습니다.");s.treasure--;s.gold+=75;log("보물 1개 판매");save();facility(6)}
 let run=null;
-function openBattle(){if(!spend(1))return;run={wave:1,party:Math.min(s.soldiers.ready,100),wins:0,cleared:false};log("원정 출진: 행동력 1 소모");save();battleView()}
+function openBattle(){if(!spendAP(1))return;run={wave:1,party:Math.min(s.soldiers.ready,100),wins:0,cleared:false};log("원정 출진: 행동력 1 소모");save();battleView()}
 function battleView(){let w=run.wave,gate=[5,10,15].includes(w),boss=w===20;openModal("원정 · 웨이브 "+w,`<div class="row"><span class="pill">${gate?"관문 수비 장수":boss?"최종 성":"일반 전투"}</span><span class="pill">아군 병력 ${run.party}</span></div><div class="wave"><div><b>${boss?"적의 본성":gate?"관문 수비대":"적군 선봉"}</b><div class="small">${boss?"최종 보스전":gate?"적 장수가 등장합니다.":"전투를 진행합니다."}</div></div><b>${w} / 20</b></div><p class="small">전투 결과는 병력과 병기에 따라 계산되는 프로토타입 규칙입니다. 패배하면 원정이 종료됩니다.</p><div class="row"><button class="btn" onclick="resolveWave()">전투 실행</button><button class="btn secondary" onclick="retreat()">후퇴</button></div>`)}
-function resolveWave(){let w=run.wave;let power=run.party*1.2+s.weapons*1.8+s.officers.reduce((a,o)=>a+o.stats[1]*.2,0);let enemy=45+w*7+( [5,10,15].includes(w)?45:0)+(w===20?100:0);let win=power+Math.random()*45>=enemy;let losses=Math.max(2,Math.floor(Math.random()*(w>10?13:8))+2);if(!win){let dead=Math.floor(losses*.4);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);log(`${w}웨이브 패배. 병사 ${losses}명 손실`);run=null;save();openModal("원정 실패",`<p>전투에서 패배했습니다. 병사 ${losses}명이 손실되었습니다.</p><button class="btn" onclick="closeModal()">확인</button>`);return}
-run.wins++;run.party=Math.max(0,run.party-losses);let dead=Math.floor(losses*.2);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);let reward=25+w*5;s.gold+=reward;s.food+=15;log(`${w}웨이브 승리. 금 +${reward}, 병사 손실 ${losses}명`);if(w===20){s.officers.forEach(o=>{for(let i=0;i<5;i++)o.exp[i]+=15;o.traitExp+=20});run=null;save();openModal("원정 완전 승리!",`<p>20개 웨이브를 모두 돌파했습니다!</p><p>참전 장수의 각 능력 경험치 +15, 특성 경험치 +20을 획득했습니다.</p><p>전투 보상과 장수 성장이 적용되었습니다.</p><button class="btn" onclick="closeModal()">영지로 돌아가기</button>`);return}
-run.wave++;save();battleView()}
+function resolveWave(){let w=run.wave;let power=run.party*1.2+s.weapons*1.8+s.officers.reduce((a,o)=>a+o.stats[1]*.2,0);let enemy=45+w*7+([5,10,15].includes(w)?45:0)+(w===20?100:0);let win=power+Math.random()*45>=enemy;let losses=Math.max(2,Math.floor(Math.random()*(w>10?13:8))+2);if(!win){let dead=Math.floor(losses*.4);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);log(`${w}웨이브 패배. 병사 ${losses}명 손실`);run=null;save();openModal("원정 실패",`<p>전투에서 패배했습니다. 병사 ${losses}명이 손실되었습니다.</p><button class="btn" onclick="closeModal()">확인</button>`);return}
+  run.wins++;run.party=Math.max(0,run.party-losses);let dead=Math.floor(losses*.2);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);let reward=25+w*5;s.gold+=reward;s.silver+=Math.max(1,Math.floor(reward/5));s.food+=15;log(`${w}웨이브 승리. 금화 +${reward}, 은화 +${Math.max(1,Math.floor(reward/5))}, 병사 손실 ${losses}명`);
+  if(w===20){s.officers.forEach(o=>{for(let i=0;i<5;i++)o.exp[i]+=15;o.traitExp+=20});run=null;save();openModal("원정 완전 승리!",`<p>20개 웨이브를 모두 돌파했습니다!</p><p>참전 장수의 각 능력 경험치 +15, 특성 경험치 +20을 획득했습니다.</p><p>전투 보상과 장수 성장이 적용되었습니다.</p><button class="btn" onclick="closeModal()">영지로 돌아가기</button>`);return}
+  run.wave++;save();battleView();
+}
 function retreat(){log("원정에서 후퇴했습니다.");run=null;closeModal();save()}
-setInterval(()=>{let before=s.ap;recover();if(s.ap!==before)save();else{let left=300000-(Date.now()-s.apStamp);document.getElementById("apTimer").textContent=s.ap>=10?"행동력이 가득 찼습니다.":`다음 회복까지 ${Math.max(0,Math.ceil(left/60000))}분`}},10000);
-render();
+setInterval(()=>{const before=JSON.stringify([s.ap,s.gold,s.silver,s.food,s.wood,s.iron,s.stone,s.lastEconomyAt,s.lastWageAt]);settleEconomy();recover();const after=JSON.stringify([s.ap,s.gold,s.silver,s.food,s.wood,s.iron,s.stone,s.lastEconomyAt,s.lastWageAt]);if(before!==after)save();else render();},10000);
+window.addEventListener("beforeunload",()=>{settleEconomy();localStorage.setItem(STORAGE_KEY,JSON.stringify(s));});
+settleEconomy();render();
 </script></body></html>
