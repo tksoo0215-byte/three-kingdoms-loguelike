@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17140f">
-<title>삼국 로그라이크 PRE-ALPHA 1.1</title>
+<title>삼국 로그라이크 PRE-ALPHA 1.3</title>
 <style>
 :root{--bg:#17150f;--panel:#242016;--panel2:#30291c;--line:#55472d;--gold:#d8b56e;--cream:#f1e7cf;--muted:#b7aa8e;--red:#b95b4d;--green:#6d9b70;--blue:#7596b8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#453720 0,#1b1811 48%,#11100c 100%);color:var(--cream);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -70,10 +70,44 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .statline .wave{display:block;text-align:center;padding:8px 2px}
 @media(max-width:600px){.battle-stage{height:190px}.effect-grid{grid-template-columns:1fr 1fr}}
 
+
+/* PRE-ALPHA 1.3 hex real-time battle */
+.battle-dialog{width:min(1100px,100%);max-height:94svh;padding:12px;overflow:auto}
+.battle-dialog #modalTitle{font-size:19px}
+.battle-head{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.battle-stat{background:#17140f;border:1px solid #665333;border-radius:8px;padding:6px 9px;font-size:12px}
+.battle-stat b{color:var(--gold)}
+.hex-stage{height:min(55svh,610px);min-height:360px;border:1px solid #987a43;border-radius:10px;overflow:hidden;position:relative;background:#263a2b url("battle-hex-map.png") center/cover no-repeat;touch-action:none}
+.hex-stage canvas{width:100%;height:100%;display:block;cursor:grab;image-rendering:pixelated}
+.hex-stage canvas:active{cursor:grabbing}
+.battle-hint{font-size:11px;color:#cbbb98;padding:6px 2px}
+.battle-bottom{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.battle-box{background:#19160f;border:1px solid #58472d;border-radius:9px;padding:9px;min-width:0}
+.battle-box h3{margin:0 0 7px;color:var(--gold);font-size:13px}
+.selected-unit{display:flex;gap:8px;align-items:center;font-size:12px}
+.unit-avatar{width:42px;height:42px;display:grid;place-items:center;background:#314c62;border:1px solid #9fc6d5;border-radius:8px;font-size:23px;flex:none}
+.gauge{height:12px;background:#080b0b;border:1px solid #67532e;border-radius:10px;overflow:hidden;margin:6px 0}
+.gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4b9ca8,#9be6d4);transition:width .12s linear}
+.action-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:7px}
+.action-buttons button{font-size:11px;padding:8px 3px;min-height:42px}
+.action-buttons button.active{outline:2px solid #ffe29a;background:#72562d;color:#fff}
+.unit-roster{display:flex;gap:4px;overflow:auto;padding:4px 0;max-width:100%}
+.unit-chip{flex:none;border:1px solid #655333;background:#292216;color:#eee0c2;border-radius:7px;padding:5px 7px;font-size:10px;min-width:58px;text-align:center}
+.unit-chip.ready{border-color:#7fd8c2;box-shadow:0 0 8px #4cc9b477}
+.unit-chip.selected{background:#66502b;border-color:#f2d38b}
+.effect-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.effect-choice{border:1px solid #9a7a42;background:#282114;color:#f5e8c9;border-radius:9px;padding:12px 8px;text-align:left;min-height:90px}
+.effect-choice b{display:block;color:#f4d18a;margin-bottom:5px}
+.battle-log{max-height:100px;overflow:auto;font-size:11px;color:#c9bea6;line-height:1.55}
+.formation-list{display:grid;gap:7px;max-height:54svh;overflow:auto}
+.formation-row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(90px,.7fr) 72px;gap:7px;align-items:center;background:#1b1811;border:1px solid #55452c;border-radius:8px;padding:8px;font-size:12px}
+.formation-row select,.formation-row input{width:100%;background:#292318;color:#f3e6c8;border:1px solid #6b5735;border-radius:6px;padding:7px;min-width:0}
+@media(max-width:650px){.battle-dialog{padding:9px}.hex-stage{height:51svh;min-height:330px}.battle-bottom{grid-template-columns:1fr}.battle-box{padding:8px}.effect-choice-grid{grid-template-columns:1fr}.formation-row{grid-template-columns:auto minmax(0,1fr) 96px}.formation-row .troop-input{grid-column:2/4}.action-buttons button{font-size:10px}.battle-stat{font-size:10px;padding:5px 6px}}
+
 </style>
 </head>
 <body><div class="app">
-<header class="top"><div class="logo">三國 · ROGUELIKE</div><div class="tag">PRE-ALPHA 1.1 · 전투·성장 개선</div></header>
+<header class="top"><div class="logo">三國 · ROGUELIKE</div><div class="tag">PRE-ALPHA 1.3 · 육각형 실시간 전투</div></header>
 <section class="hero"><div class="tag">나의 영지</div><h1>북방의 작은 성, 천하를 꿈꾸다</h1><p>성을 발전시키고 장수를 육성하라. 출진할 때마다 달라지는 20개의 전장을 돌파하라.</p></section>
 <div class="resourcebar" id="resources"></div>
 <div class="layout">
@@ -232,113 +266,101 @@ function applyTraining(i,k){
 function buyTreasure(){if(s.gold<150)return alert("금화가 부족합니다.");if(!spend(3))return;s.gold-=150;s.treasure=(s.treasure||0)+1;log("보물 1개 구매");save();facility(9)}
 function sellTreasure(){if(!s.treasure)return alert("판매할 보물이 없습니다.");if(!spend(2))return;s.treasure--;s.gold+=75;log("보물 1개 판매");save();facility(9)}
 let run=null;
+const classData={
+ "보병":{icon:"🛡️",move:3,range:1,recovery:10,atk:17,def:18,type:"물리",trait:"방진: 인접 아군 방어 보조"},
+ "창병":{icon:"🔱",move:3,range:2,recovery:9,atk:20,def:15,type:"물리",trait:"기병에게 추가 피해"},
+ "기병":{icon:"🐎",move:5,range:1,recovery:12,atk:22,def:13,type:"물리",trait:"돌격: 이동 후 공격 피해 증가"},
+ "궁병":{icon:"🏹",move:3,range:4,recovery:9,atk:16,def:10,type:"물리",trait:"원거리 사격: 인접 적에게 취약"},
+ "책사":{icon:"📜",move:3,range:3,recovery:8,atk:24,def:9,type:"책략",trait:"책략 공격: 방어 일부 무시"},
+ "의무병":{icon:"🧪",move:3,range:3,recovery:8,atk:0,def:12,type:"회복",trait:"치유: 아군 병력 회복"}
+};
 const generalEffectPool=[
- {name:"공격 강화",desc:"아군 병사 공격력 +8%",kind:"attack"},
- {name:"견고한 진형",desc:"아군 병사 방어력 +8%",kind:"defense"},
- {name:"전술 간파",desc:"전투 승리 판정 보정 +5",kind:"tactic"},
- {name:"전리품 확보",desc:"이번 원정 최종 보상 +5%",kind:"reward"}
-];
-const branchEffectPool=[
- {name:"보병 돌격",desc:"보병 공격력 +8%",kind:"infantry"},
- {name:"장창 진형",desc:"보병 방어력 +8%",kind:"infantry"},
- {name:"밀집 대형",desc:"보병 피해 감소 +5%",kind:"infantry"},
- {name:"전열 교대",desc:"보병 전투력 +6%",kind:"infantry"},
- {name:"숙련된 보병",desc:"보병 공격 속도 +5%",kind:"infantry"}
+ {name:"공격 진형",desc:"아군 전체 물리 피해 +12%",kind:"attack",value:12},
+ {name:"철벽 수비",desc:"아군 전체 받는 피해 -12%",kind:"defense",value:12},
+ {name:"책략 증폭",desc:"책략 피해 +20%",kind:"strategy",value:20},
+ {name:"기력 순환",desc:"아군 전체 기력 회복 속도 +15%",kind:"recovery",value:15},
+ {name:"전장의 의지",desc:"아군 전체 최대 병력 +10%",kind:"vitality",value:10},
+ {name:"전술 숙련",desc:"이동력 +1, 사거리 +1",kind:"range",value:1}
 ];
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function openBattle(){
  if(!s.officers.length)return alert("먼저 사관청에서 장수를 한 명 이상 등용해야 합니다.");
- if(!s.officers[selectedOfficer])selectedOfficer=0;
- if(!spend(20,selectedOfficer))return;
- run={wave:1,party:Math.min(s.soldiers.ready,100),wins:0,commander:selectedOfficer,branch:"보병",effects:[],phase:"fight"};
- log(s.officers[selectedOfficer].name+" 지휘로 원정 출진: 해당 장수 행동력 20 소모");save();battleView();
+ formationView();
 }
-function battleCanvas(){
- const canvas=document.getElementById("battleCanvas");if(!canvas)return;
- const ctx=canvas.getContext("2d"),w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;
- const start=performance.now();
- function frame(now){
-  if(!document.getElementById("battleCanvas"))return;
-  ctx.clearRect(0,0,w,h);
-  // distant hills, battlefield and banners
-  ctx.fillStyle="#9caa9d";ctx.fillRect(0,0,w,h*.48);
-  ctx.fillStyle="#65735a";ctx.beginPath();ctx.moveTo(0,h*.48);ctx.lineTo(w*.18,h*.22);ctx.lineTo(w*.36,h*.48);ctx.lineTo(w*.58,h*.18);ctx.lineTo(w*.82,h*.48);ctx.lineTo(w,h*.27);ctx.lineTo(w,h*.55);ctx.closePath();ctx.fill();
-  ctx.fillStyle="#68533a";ctx.fillRect(0,h*.52,w,h*.48);
-  for(let i=0;i<5;i++){ctx.fillStyle=i%2?"#9a342b":"#d8c18a";ctx.fillRect(w*(.08+i*.18),h*.27,5,h*.27);ctx.fillStyle=i%2?"#c24b3c":"#ead9ad";ctx.beginPath();ctx.moveTo(w*(.08+i*.18)+5,h*.27);ctx.lineTo(w*(.08+i*.18)+34,h*.33);ctx.lineTo(w*(.08+i*.18)+5,h*.39);ctx.fill();}
-  const t=(now-start)/1000;
-  for(let side=0;side<2;side++)for(let i=0;i<9;i++){
-   const x=(side===0?w*.12:w*.67)+(i%3)*w*.055+Math.sin(t*2+i)*7;
-   const y=h*.58+Math.floor(i/3)*h*.105+Math.sin(t*4+i)*3;
-   ctx.fillStyle=side===0?"#b6c5ce":"#a94b3e";ctx.beginPath();ctx.arc(x,y-14,8,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle=side===0?"#344d64":"#59251f";ctx.fillRect(x-6,y-7,12,22);
-   ctx.strokeStyle="#2b2118";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-4,y+14);ctx.lineTo(x-8,y+24);ctx.moveTo(x+4,y+14);ctx.lineTo(x+8,y+24);ctx.stroke();
-   ctx.strokeStyle="#d9d0b7";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+5,y-4);ctx.lineTo(x+16+Math.sin(t*8+i)*4,y-25);ctx.stroke();
-  }
-  ctx.fillStyle="#241b12";ctx.font="bold 22px sans-serif";ctx.fillText("청운군",w*.12,h*.17);ctx.fillText("적군",w*.78,h*.17);
-  requestAnimationFrame(frame);
- }
- requestAnimationFrame(frame);
+function formationView(){
+ const chosen=window.formChosen||new Set([0]);
+ const troopTotal=s.soldiers.ready;
+ const rows=s.officers.map((o,i)=>{let checked=chosen.has(i);return `<div class="formation-row"><input type="checkbox" ${checked?"checked":""} onchange="toggleFormation(${i},this.checked,this)" aria-label="${o.name} 출진"><div><b>${o.name}</b><div class="small">통솔 ${o.stats[0]} · 무력 ${o.stats[1]} · 지력 ${o.stats[2]}</div></div><select id="branch-${i}" onchange="updateFormationSummary()">${Object.keys(classData).map(c=>`<option ${((window.formClasses||{})[i]||defaultClassFor(o))===c?"selected":""}>${c}</option>`).join("")}</select><input class="troop-input" id="troops-${i}" type="number" min="1" max="${troopTotal}" value="${(window.formTroops||{})[i]||Math.max(1,Math.floor(troopTotal/Math.max(1,Math.min(10,s.officers.length))))}" onchange="updateFormationSummary()" aria-label="${o.name} 병력 수"></div>`}).join("");
+ openModal("출진 편성 · 최대 10명",`<p class="small">장수별 병과와 병력을 지정하세요. 출진 장수는 최대 10명이며, 배치 병력 합계는 보유 정상 병력을 넘을 수 없습니다.</p><div class="row"><span class="pill">보유 정상 병력 ${troopTotal}</span><span class="pill">장수 ${s.officers.length}명</span><span class="pill">병과 6종</span></div><div class="formation-list">${rows}</div><div class="wave"><b id="formationSummary">편성 확인 중</b><span class="small">최대 10명</span></div><div class="row"><button class="btn" onclick="startHexBattle()">이 편성으로 출진</button><button class="btn secondary" onclick="closeModal()">취소</button></div>`);
+ updateFormationSummary();
 }
+function defaultClassFor(o){return /황충|손상향/.test(o.name)?"궁병":/제갈량|방통|사마의/.test(o.name)?"책사":/화타/.test(o.name)?"의무병":/관우|장비|조운|장료/.test(o.name)?"기병":"보병"}
+function toggleFormation(i,on,el){window.formChosen=window.formChosen||new Set([0]);if(on){if(window.formChosen.size>=10){alert("한 번에 최대 10명까지 출진할 수 있습니다.");if(el)el.checked=false;return}window.formChosen.add(i)}else window.formChosen.delete(i);updateFormationSummary()}
+function updateFormationSummary(){let ids=[...(window.formChosen||new Set([0]))];let total=ids.reduce((n,i)=>n+Math.max(0,Number(document.getElementById(`troops-${i}`)?.value||0)),0);let el=document.getElementById("formationSummary");if(el)el.textContent=`선택 장수 ${ids.length}/10명 · 배치 병력 ${total}/${s.soldiers.ready}명`;}
+function startHexBattle(){
+ const ids=[...(window.formChosen||new Set([0]))].slice(0,10);if(!ids.length)return alert("출진할 장수를 한 명 이상 선택하세요.");
+ const party=ids.map(i=>{let troops=Math.max(1,Math.floor(Number(document.getElementById(`troops-${i}`)?.value||1)));return {officerIndex:i,name:s.officers[i].name,branch:document.getElementById(`branch-${i}`)?.value||defaultClassFor(s.officers[i]),troops,maxTroops:troops,hp:100,gauge:0,exp:0,alive:true,x:0,y:0,level:1}});
+ const total=party.reduce((n,u)=>n+u.troops,0);if(total>s.soldiers.ready)return alert(`병력이 부족합니다. 배치 ${total}명 / 보유 ${s.soldiers.ready}명`);
+ let commander=ids[0];if(!spend(20,commander))return;
+ s.soldiers.ready-=total;
+ run={wave:1,party,enemies:[],effects:[],teamLevel:1,teamExp:0,phase:"fight",terrain:[],mapW:15,mapH:12,camX:0,camY:0,zoom:1,selected:0,mode:null,paused:false,logs:[],lastAI:0,turnSpeed:1};
+ generateBattleMap();placeParty();spawnEnemies();log(`${party.length}명 장수, 병력 ${total}명으로 출진`);save();battleView();
+}
+function hexToPixel(q,r,size){return {x:size*Math.sqrt(3)*(q+r/2),y:size*1.5*r}}
+function hexDistance(a,b){let x=a.q-b.q,z=a.r-b.r,y=-x-z;return (Math.abs(x)+Math.abs(y)+Math.abs(z))/2}
+function generateBattleMap(){
+ run.terrain=[];for(let r=0;r<run.mapH;r++)for(let q=0;q<run.mapW;q++){let edge=q<1||q>run.mapW-2||r<1||r>run.mapH-2;let roll=Math.random();let type=edge?"plain":roll<.09?"mountain":roll<.20?"forest":roll<.25?"water":roll<.30?"ruin":"plain";if((q<3||q>run.mapW-4)&&type==="water")type="plain";run.terrain.push({q,r,type})}
+ // Add a winding stream and two crossing points to make each map visually distinct.
+ let riverCol=5+Math.floor(Math.random()*5);for(let r=0;r<run.mapH;r++){let q=Math.max(2,Math.min(run.mapW-3,riverCol+Math.round(Math.sin(r*.8)*1.5)));if(q>2&&q<run.mapW-3)run.terrain.find(t=>t.q===q&&t.r===r).type=(r%5===2)?"bridge":"water"}
+}
+function terrainAt(q,r){return run.terrain.find(t=>t.q===q&&t.r===r)?.type||"plain"}
+function placeParty(){run.party.forEach((u,i)=>{u.q=1+Math.floor(i/6);u.r=1+(i%6)*2;u.gauge=30+Math.random()*25;u.alive=true;u.hp=100;u.x=u.q;u.y=u.r})}
+function spawnEnemies(){run.enemies=[];let types=Object.keys(classData);for(let i=0;i<20;i++){let branch=types[Math.floor(Math.random()*types.length)];run.enemies.push({id:i,name:["적 선봉","기습대","수비대","정예병"][i%4],branch,troops:80+run.wave*7,maxTroops:80+run.wave*7,hp:100,gauge:Math.random()*60,alive:true,q:run.mapW-2-Math.floor(i/6),r:1+(i%6)*2,atk:classData[branch].atk+run.wave*1.2,def:classData[branch].def+run.wave*.5})}}
+function addBattleLog(t){run.logs.unshift(t);run.logs=run.logs.slice(0,12)}
 function battleView(){
  if(!run)return;
- const w=run.wave,gate=[5,10,15].includes(w),boss=w===20;
- openModal("원정 · 웨이브 "+w,`<div class="row"><span class="pill">${gate?"관문 수비 장수":boss?"최종 성":"일반 전투"}</span><span class="pill">지휘 장수 ${s.officers[run.commander].name}</span><span class="pill">아군 병력 ${run.party}</span></div>
- <div class="battle-stage"><canvas id="battleCanvas"></canvas></div>
- <div class="wave"><div><b>${boss?"적의 본성":gate?"관문 수비대":"적군 선봉"}</b><div class="small">${boss?"최종 보스전":gate?"적 장수가 등장합니다.":"전투를 진행합니다."}</div></div><b>${w} / 20</b></div>
- <p class="small">누적 효과: ${run.effects.length?run.effects.map(x=>x.name).join(" · "):"없음"}</p>
- <p class="small">20웨이브 완전 클리어 시에만 보상 및 전투 지휘 특성 경험치를 획득합니다.</p>
- <div class="row"><button class="btn" onclick="resolveWave()">전투 실행</button><button class="btn secondary" onclick="retreat()">후퇴</button></div>`);
- battleCanvas();
+ const living=run.party.filter(u=>u.alive).length,enemy=run.enemies.filter(u=>u.alive).length;
+ const title=`실시간 전투 · ${run.wave}/20 웨이브`;
+ openModal(title,`<div class="battle-head"><span class="battle-stat">아군 <b>${living}/10</b> · 병력 <b>${run.party.reduce((n,u)=>n+(u.alive?u.troops:0),0)}</b></span><span class="battle-stat">적군 <b>${enemy}/20</b></span><span class="battle-stat">통합 레벨 <b>Lv.${run.teamLevel}</b> · 경험치 <b>${run.teamExp}/100</b></span><span class="battle-stat">기력 회복 <b>실시간</b></span></div><div class="hex-stage" id="hexStage"><canvas id="hexCanvas"></canvas></div><div class="battle-hint">맵을 드래그해 이동하세요. 아군을 선택한 뒤 이동/공격/책략을 누르고 대상 칸을 터치하세요. 적군은 자동으로 행동합니다.</div><div class="unit-roster" id="unitRoster"></div><div class="battle-bottom"><div class="battle-box"><h3>선택 장수 · 행동 명령</h3><div id="selectedUnitInfo"></div><div class="action-buttons"><button class="btn secondary" onclick="setBattleMode('move')">이동</button><button class="btn secondary" onclick="setBattleMode('attack')">공격</button><button class="btn secondary" onclick="setBattleMode('strategy')">책략</button><button class="btn secondary" onclick="setBattleMode('skill')">특기</button><button class="btn secondary" onclick="waitAction()">대기</button></div><div class="small" id="battleModeHint">기력이 100%인 장수만 행동할 수 있습니다.</div></div><div class="battle-box"><h3>전투 기록 · 적용 효과</h3><div class="battle-log" id="battleLog">${run.logs.map(x=>`<div>· ${x}</div>`).join("")||"전투가 시작되었습니다."}</div><div class="small" style="margin-top:6px">${run.effects.map(e=>e.name).join(" · ")||"적용 효과 없음"}</div><div class="row" style="margin-top:7px"><button class="btn secondary" onclick="toggleBattlePause()">${run.paused?"전투 재개":"일시정지"}</button><button class="btn danger" onclick="retreat()">후퇴</button></div></div></div>`);
+ document.querySelector("#modal .dialog")?.classList.add("battle-dialog");renderRoster();renderSelectedUnit();drawHexMap();bindHexMap();startBattleLoop();
 }
-function resolveWave(){
- if(!run||run.phase!=="fight")return;
- let w=run.wave;
- let bonus=run.effects.reduce((n,e)=>n+(e.kind==="attack"?8:e.kind==="tactic"?5:0),0);
- let power=run.party*1.2+s.weapons*1.8+s.officers[run.commander].stats[1]*.2+bonus;
- let enemy=45+w*7+([5,10,15].includes(w)?45:0)+(w===20?100:0);
- let win=power+Math.random()*45>=enemy;
- let losses=Math.max(2,Math.floor(Math.random()*(w>10?13:8))+2);
- if(!win){
-  let dead=Math.floor(losses*.4);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);
-  log(`${w}웨이브 패배. 병사 ${losses}명 손실`);run=null;save();
-  openModal("원정 실패",`<p>전투에서 패배했습니다. 병사 ${losses}명이 손실되었습니다. 보상은 지급되지 않습니다.</p><button class="btn" onclick="closeModal()">확인</button>`);return;
- }
- run.wins++;run.party=Math.max(0,run.party-losses);
- let dead=Math.floor(losses*.2);s.soldiers.dead+=dead;s.soldiers.wounded+=losses-dead;s.soldiers.ready=Math.max(0,s.soldiers.ready-losses);
- log(`${w}웨이브 승리. 병사 손실 ${losses}명`);
- if(w===20){
-  const goldReward=120,silverReward=200;s.gold+=goldReward;s.silver+=silverReward;
-  const commander=s.officers[run.commander];commander.traitExp=(commander.traitExp||0)+20;
-  run=null;log(`20웨이브 완전 클리어 보상: 금화 +${goldReward}, 은화 +${silverReward}`);save();
-  openModal("원정 완전 승리!",`<p>20개 웨이브를 모두 돌파했습니다!</p><p><b>금화 +${goldReward} · 은화 +${silverReward}</b></p><p>지휘 장수의 전투 지휘 특성 경험치 +20을 획득했습니다.</p><button class="btn" onclick="closeModal()">영지로 돌아가기</button>`);return;
- }
- run.wave++;
- // Milestone auto-effects are granted before the next wave, filtered to this expedition's branch.
- if([5,10,15,20].includes(run.wave)){
-  const count=run.wave===20?5:3;
-  const pool=[...generalEffectPool,...branchEffectPool];
-  shuffle(pool).slice(0,count).forEach(e=>run.effects.push(e));
-  log(`${run.wave}웨이브 돌입: 무작위 효과 ${count}개 자동 획득`);
- }
- run.phase="general";run.generalOptions=shuffle(generalEffectPool).slice(0,4);run.generalSelected=[];
- save();effectSelectionView();
+function renderRoster(){let el=document.getElementById("unitRoster");if(!el||!run)return;el.innerHTML=run.party.map((u,i)=>`<button class="unit-chip ${u.gauge>=100&&u.alive?"ready":""} ${i===run.selected?"selected":""}" onclick="selectBattleUnit(${i})" ${!u.alive?"disabled":""}>${u.name}<br>${u.branch}<br>${Math.floor(u.gauge)}%</button>`).join("")}
+function renderSelectedUnit(){let el=document.getElementById("selectedUnitInfo");if(!el||!run)return;let u=run.party[run.selected];if(!u)return;let cd=classData[u.branch];el.innerHTML=`<div class="selected-unit"><div class="unit-avatar">${cd.icon}</div><div style="flex:1;min-width:0"><b>${u.name} · ${u.branch}</b><div class="small">병력 ${u.troops}/${u.maxTroops} · ${cd.type} · 이동 ${cd.move}칸 · 사거리 ${cd.range}칸</div><div class="gauge"><i style="width:${u.gauge}%"></i></div><div class="small">기력 게이지 ${Math.floor(u.gauge)}% · 기력 회복 속도 ${effectiveRecovery(u).toFixed(1)}/초 · ${cd.trait}</div></div></div>`}
+function effectiveRecovery(u){let bonus=run.effects.filter(e=>e.kind==="recovery").reduce((n,e)=>n+e.value,0);return classData[u.branch].recovery*(1+bonus/100)}
+function selectBattleUnit(i){if(!run||!run.party[i]?.alive)return;run.selected=i;run.mode=null;renderRoster();renderSelectedUnit();drawHexMap()}
+function setBattleMode(mode){if(!run)return;let u=run.party[run.selected];if(!u?.alive)return;if(u.gauge<100){alert("기력 게이지가 100%가 되어야 행동할 수 있습니다.");return}run.mode=mode;let hint={move:"이동할 육각형 칸을 선택하세요.",attack:"공격할 적을 선택하세요.",strategy:"책략을 사용할 적 또는 범위 중심 칸을 선택하세요.",skill:"특기를 사용할 대상을 선택하세요."};document.getElementById("battleModeHint").textContent=hint[mode];drawHexMap()}
+function finishAction(u){u.gauge=0;run.mode=null;renderRoster();renderSelectedUnit();drawHexMap();checkBattleEnd()}
+function waitAction(){if(!run)return;let u=run.party[run.selected];if(!u?.alive||u.gauge<100)return alert("기력이 충분히 회복되지 않았습니다.");addBattleLog(`${u.name} 대기`);finishAction(u)}
+function bindHexMap(){let c=document.getElementById("hexCanvas"),stage=document.getElementById("hexStage");if(!c||!stage)return;let drag=null;c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,cx:run.camX,cy:run.camY,moved:false};c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){run.camX=drag.cx+dx;run.camY=drag.cy+dy;drawHexMap()}};c.onpointerup=e=>{if(!drag)return;let moved=drag.moved;drag=null;if(!moved)handleHexTap(e)};c.onwheel=e=>{e.preventDefault();run.zoom=Math.max(.75,Math.min(1.5,run.zoom+(e.deltaY<0?.08:-.08)));drawHexMap()};}
+function canvasHexFromEvent(e){let c=document.getElementById("hexCanvas"),rect=c.getBoundingClientRect(),x=(e.clientX-rect.left)*c.width/rect.width,y=(e.clientY-rect.top)*c.height/rect.height;let size=34*run.zoom,ox=c.width*.5+run.camX,oy=c.height*.5+run.camY;let qf=(Math.sqrt(3)/3*(x-ox)-1/3*(y-oy))/size,rf=(2/3*(y-oy))/size;return cubeRound(qf,rf)}
+function cubeRound(q,r){let x=q,z=r,y=-x-z,rx=Math.round(x),ry=Math.round(y),rz=Math.round(z),dx=Math.abs(rx-x),dy=Math.abs(ry-y),dz=Math.abs(rz-z);if(dx>dy&&dx>dz)rx=-ry-rz;else if(dy>dz)ry=-rx-rz;else rz=-rx-ry;return {q:rx,r:rz}}
+function handleHexTap(e){if(!run)return;let h=canvasHexFromEvent(e),u=run.party[run.selected];if(!u)return;let target=run.enemies.find(x=>x.alive&&x.q===h.q&&x.r===h.r);let ally=run.party.find(x=>x.alive&&x.q===h.q&&x.r===h.r);
+ if(run.mode==="move"){let d=hexDistance(u,h);if(d>classData[u.branch].move||d<1||!validHex(h)||occupiedHex(h)){addBattleLog("이동할 수 없는 칸입니다.");return}u.q=h.q;u.r=h.r;addBattleLog(`${u.name} 이동`);finishAction(u);return}
+ if(run.mode==="attack"||run.mode==="strategy"){if(!target){addBattleLog("공격할 적을 선택하세요.");return}let d=hexDistance(u,target);let range=classData[u.branch].range+(run.effects.some(x=>x.kind==="range")?1:0);if(d>range){addBattleLog("공격 사거리 밖입니다.");return}if(run.mode==="strategy"&&classData[u.branch].type!=="책략"){addBattleLog("책략 공격은 책사 병과만 사용할 수 있습니다.");return}if(run.mode==="attack"&&classData[u.branch].type==="회복"){addBattleLog("의무병은 공격 대신 책략/특기를 사용하세요.");return}dealDamage(u,target,run.mode==="strategy");finishAction(u);return}
+ if(run.mode==="skill"){if(classData[u.branch].type==="회복"){let allyTarget=run.party.find(x=>x.alive&&x.q===h.q&&x.r===h.r);if(!allyTarget)return;let heal=Math.min(25,allyTarget.maxTroops-allyTarget.troops);allyTarget.troops+=heal;addBattleLog(`${u.name} 치유: ${allyTarget.name} 병력 +${heal}`);gainTeamExp(12)}else if(target){dealDamage(u,target,true,1.5)}else return;finishAction(u);return}
+ if(ally&&!run.mode){run.selected=run.party.indexOf(ally);renderRoster();renderSelectedUnit();drawHexMap();return}if(target){run.selected=run.party.findIndex(x=>x===u);renderSelectedUnit()}
 }
-function effectSelectionView(){
- if(!run)return;
- if(run.phase==="general"){
-  const cards=run.generalOptions.map((e,i)=>`<button class="effect-card ${run.generalSelected.includes(i)?"selected":""}" onclick="toggleEffect(${i})"><b>${e.name}</b><small>${e.desc}</small></button>`).join("");
-  openModal("승리 보상 · 일반 효과 선택",`<p>서로 다른 효과 계열 2개를 선택하세요. 선택 전에는 다음 단계로 넘어갈 수 없습니다.</p><div class="effect-grid">${cards}</div><p class="small">선택: ${run.generalSelected.length} / 2</p><button class="btn" onclick="confirmGeneral()" ${run.generalSelected.length===2?"":"disabled"}>다음 · 병과 효과 선택</button>`);
- }else if(run.phase==="branch"){
-  const opts=run.branchOptions||(run.branchOptions=shuffle(branchEffectPool).slice(0,5));
-  const cards=opts.map((e,i)=>`<button class="effect-card ${run.branchSelected.includes(i)?"selected":""}" onclick="toggleBranchEffect(${i})"><b>${e.name}</b><small>${e.desc}</small></button>`).join("");
-  openModal("승리 보상 · 보병 효과 선택",`<p>출진 병과(${run.branch}) 효과 5개 중 서로 다른 2개를 선택하세요.</p><div class="effect-grid">${cards}</div><p class="small">선택: ${run.branchSelected.length} / 2</p><button class="btn" onclick="confirmBranch()" ${run.branchSelected.length===2?"":"disabled"}>선택 완료 · 다음 웨이브</button>`);
+function validHex(h){return h.q>=0&&h.r>=0&&h.q<run.mapW&&h.r<run.mapH&&terrainAt(h.q,h.r)!=="water"&&terrainAt(h.q,h.r)!=="mountain"}
+function occupiedHex(h){return [...run.party,...run.enemies].some(x=>x.alive&&x.q===h.q&&x.r===h.r)}
+function dealDamage(attacker,target,isStrategy=false,mult=1){let cd=classData[attacker.branch],base=isStrategy?Math.max(8,cd.atk*1.25):Math.max(8,cd.atk);let bonus=run.effects.filter(e=>e.kind==="attack"||(isStrategy&&e.kind==="strategy")).reduce((n,e)=>n+e.value,0);let terrainDef=terrainAt(target.q,target.r)==="forest"?5:terrainAt(target.q,target.r)==="ruin"?3:0;let damage=Math.max(5,Math.floor((base*(1+bonus/100)*mult-target.def*.25-terrainDef)*(.8+Math.random()*.4)));target.troops=Math.max(0,target.troops-damage);target.hp=target.troops/target.maxTroops*100;addBattleLog(`${attacker.name} ${isStrategy?"책략":"공격"} → ${target.name} 피해 ${damage}`);gainTeamExp(15);if(target.troops<=0){target.alive=false;addBattleLog(`${target.name} 부대 격파`)} }
+function gainTeamExp(n){run.teamExp+=n;while(run.teamExp>=100){run.teamExp-=100;run.teamLevel++;run.phase="levelup";run.paused=true;showLevelUp();break}}
+function showLevelUp(){let opts=shuffle(generalEffectPool).slice(0,3);openModal(`통합 레벨 상승 · Lv.${run.teamLevel}`,`<p>아군 전체가 전투 경험치를 공유합니다. 이번 전투에 적용할 효과 하나를 선택하세요.</p><div class="effect-choice-grid">${opts.map((e,i)=>`<button class="effect-choice" onclick="chooseLevelEffect(${i})"><b>${e.name}</b><span class="small">${e.desc}</span></button>`).join("")}</div>`);window.levelOptions=opts;document.querySelector("#modal .dialog")?.classList.add("battle-dialog")}
+function chooseLevelEffect(i){if(!run||!window.levelOptions?.[i])return;let e=window.levelOptions[i];run.effects.push(e);addBattleLog(`레벨업 효과 획득: ${e.name}`);run.phase="fight";run.paused=false;battleView()}
+function toggleBattlePause(){if(!run)return;run.paused=!run.paused;let btn=[...document.querySelectorAll("#modal button")].find(b=>b.textContent==="전투 재개"||b.textContent==="일시정지");if(btn)btn.textContent=run.paused?"전투 재개":"일시정지"}
+function startBattleLoop(){if(window.battleTimer)clearInterval(window.battleTimer);window.battleTimer=setInterval(()=>{if(!run||run.paused||run.phase!=="fight")return;let dt=.1;run.party.forEach(u=>{if(u.alive&&u.gauge<100)u.gauge=Math.min(100,u.gauge+effectiveRecovery(u)*dt)});run.enemies.forEach(u=>{if(u.alive&&u.gauge<100)u.gauge=Math.min(100,classData[u.branch].recovery*dt)});let now=Date.now();if(now-run.lastAI>650){run.lastAI=now;enemyTurn()}renderRoster();renderSelectedUnit();drawHexMap()},100)}
+function enemyTurn(){if(!run||run.paused)return;let e=run.enemies.find(x=>x.alive&&x.gauge>=100);if(!e)return;let candidates=run.party.filter(x=>x.alive);if(!candidates.length)return;let target=candidates.sort((a,b)=>hexDistance(e,a)-hexDistance(e,b))[0],range=classData[e.branch].range;if(hexDistance(e,target)<=range){let damage=Math.max(3,Math.floor((e.atk-classData[target.branch].def*.25)*(terrainAt(target.q,target.r)==="forest"?.8:1)));target.troops=Math.max(0,target.troops-damage);target.hp=target.troops/target.maxTroops*100;addBattleLog(`${e.name} 공격 → ${target.name} 피해 ${damage}`);gainTeamExp(8);if(target.troops<=0){target.alive=false;addBattleLog(`${target.name} 부대 전멸`)}}else{let best=null,bestD=999;for(let [dq,dr] of [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]]){let h={q:e.q+dq,r:e.r+dr};if(validHex(h)&&!occupiedHex(h)){let d=hexDistance(h,target);if(d<bestD){best=h;bestD=d}}}if(best){e.q=best.q;e.r=best.r;addBattleLog(`${e.name} 진격`)}}e.gauge=0;checkBattleEnd()}
+function checkBattleEnd(){if(!run)return;if(!run.party.some(u=>u.alive)){endBattle(false);return}if(!run.enemies.some(u=>u.alive)){if(run.wave>=20){endBattle(true);return}run.wave++;run.paused=true;run.phase="waveclear";showWaveClear()}}
+function showWaveClear(){if(!run)return;let living=run.party.filter(u=>u.alive);openModal(`${run.wave-1}웨이브 승리`, `<div class="wave"><b>아군 상태</b><span>${living.length}/10개 부대 생존</span></div>${living.map(u=>`<div class="wave"><span>${u.name} · ${u.branch}</span><b>${u.troops}/${u.maxTroops}</b></div>`).join("")}<p class="small">통합 레벨 Lv.${run.teamLevel} · 경험치 ${run.teamExp}/100 · 적용 효과 ${run.effects.length}개</p><button class="btn" onclick="nextWave()">다음 웨이브</button>`);document.querySelector("#modal .dialog")?.classList.add("battle-dialog")}
+function nextWave(){if(!run)return;generateBattleMap();run.party.forEach((u,i)=>{if(u.alive){u.q=1+Math.floor(i/6);u.r=1+(i%6)*2;u.gauge=Math.min(u.gauge,60)}});spawnEnemies();run.paused=false;run.phase="fight";addBattleLog(`${run.wave}웨이브 시작 · 새로운 무작위 전장 생성`);battleView()}
+function endBattle(win){if(!run)return;clearInterval(window.battleTimer);let survivors=run.party.filter(u=>u.alive),dead=run.party.filter(u=>!u.alive);let deployed=run.party.reduce((n,u)=>n+u.maxTroops,0),remaining=survivors.reduce((n,u)=>n+u.troops,0),loss=Math.max(0,deployed-remaining);s.soldiers.dead+=Math.floor(loss*.25);s.soldiers.wounded+=Math.ceil(loss*.75);s.soldiers.ready+=remaining;if(win){s.gold+=120;s.silver+=200;run.party.forEach(u=>{let o=s.officers[u.officerIndex];o.traitExp=(o.traitExp||0)+20});log("20웨이브 완전 클리어: 금화 +120, 은화 +200")}else log(`원정 패배: 잔여 병력 ${remaining}명 귀환`);let summary=`${win?"20웨이브 완전 승리":"전투 패배"}<br>생존 장수 ${survivors.length}/${run.party.length}<br>귀환 병력 ${remaining}명 · 손실 ${loss}명<br>전투 중 통합 레벨 Lv.${run.teamLevel} (전투 종료 후 초기화)`;run=null;save();openModal(win?"원정 완전 승리":"원정 실패",`<p>${summary}</p><button class="btn" onclick="closeModal()">영지로 돌아가기</button>`)}
+function retreat(){if(!run)return;let remaining=run.party.filter(u=>u.alive).reduce((n,u)=>n+u.troops,0);s.soldiers.ready+=remaining;log(`원정 후퇴: 병력 ${remaining}명 귀환`);run=null;clearInterval(window.battleTimer);closeModal();save()}
+function drawHexMap(){let c=document.getElementById("hexCanvas"),stage=document.getElementById("hexStage");if(!c||!stage||!run)return;let rect=stage.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);c.width=Math.floor(rect.width*dpr);c.height=Math.floor(rect.height*dpr);let ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.clearRect(0,0,w,h);let size=34*run.zoom*dpr,ox=w*.5+run.camX*dpr,oy=h*.5+run.camY*dpr;
+ for(let t of run.terrain){let px=hexToPixel(t.q-(run.mapW-1)/2,t.r-(run.mapH-1)/2,size),x=ox+px.x,y=oy+px.y;drawHex(ctx,x,y,size*.96,t.type)}
+ const selected=run.party[run.selected];if(selected?.alive){for(let r=0;r<run.mapH;r++)for(let q=0;q<run.mapW;q++){let d=hexDistance(selected,{q,r});let move=validHex({q,r})&&!occupiedHex({q,r})&&d<=classData[selected.branch].move;if(move){let p=hexToPixel(q-(run.mapW-1)/2,r-(run.mapH-1)/2,size);drawHex(ctx,ox+p.x,oy+p.y,size*.94,"move")}}}
+ for(let [side,arr] of [[0,run.party],[1,run.enemies]])for(let u of arr){if(!u.alive)continue;let p=hexToPixel(u.q-(run.mapW-1)/2,u.r-(run.mapH-1)/2,size),x=ox+p.x,y=oy+p.y;drawUnit(ctx,x,y,size,u,side,selected===u)}
  }
-}
-function toggleEffect(i){if(!run||run.phase!=="general")return;const a=run.generalSelected;if(a.includes(i))a.splice(a.indexOf(i),1);else if(a.length<2)a.push(i);effectSelectionView()}
-function confirmGeneral(){if(!run||run.generalSelected.length!==2)return;run.generalSelected.forEach(i=>run.effects.push(run.generalOptions[i]));run.phase="branch";run.branchSelected=[];run.branchOptions=shuffle(branchEffectPool).slice(0,5);effectSelectionView()}
-function toggleBranchEffect(i){if(!run||run.phase!=="branch")return;const a=run.branchSelected;if(a.includes(i))a.splice(a.indexOf(i),1);else if(a.length<2)a.push(i);effectSelectionView()}
-function confirmBranch(){if(!run||run.branchSelected.length!==2)return;run.branchSelected.forEach(i=>run.effects.push(run.branchOptions[i]));run.phase="fight";save();battleView()}
-function retreat(){log("원정에서 후퇴했습니다.");run=null;closeModal();save()}
+function drawHex(ctx,x,y,size,type){let colors={plain:["#718d4880","#d4c66a"],forest:["#315a3680","#87a75a"],mountain:["#72736b99","#c4c2a6"],water:["#276d9b99","#7bc9e7"],bridge:["#927044cc","#e4c17d"],ruin:["#75604b99","#c5a77b"],move:["#328bc080","#65e2ff"]};let col=colors[type]||colors.plain;ctx.beginPath();for(let i=0;i<6;i++){let a=Math.PI/180*(60*i-30),px=x+size*Math.cos(a),py=y+size*Math.sin(a);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fillStyle=col[0];ctx.fill();ctx.strokeStyle=col[1];ctx.lineWidth=1.3;ctx.stroke();if(type==="forest"){ctx.fillStyle="#1d4327";ctx.font=`${size*.55}px serif`;ctx.fillText("♣",x-size*.22,y+size*.2)}else if(type==="mountain"){ctx.fillStyle="#ded9c5";ctx.font=`${size*.55}px serif`;ctx.fillText("▲",x-size*.2,y+size*.2)}else if(type==="water"){ctx.strokeStyle="#8de4ff";ctx.beginPath();ctx.moveTo(x-size*.4,y);ctx.lineTo(x+size*.4,y);ctx.stroke()}else if(type==="bridge"){ctx.fillStyle="#e2bc7c";ctx.fillRect(x-size*.5,y-size*.12,size, size*.24)}}
+function drawUnit(ctx,x,y,size,u,side,selected){ctx.save();ctx.translate(x,y);ctx.fillStyle=side?"#8f3028":"#164d78";ctx.beginPath();ctx.ellipse(0,size*.25,size*.45,size*.22,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=selected?"#fff27c":side?"#f18a70":"#91e2ff";ctx.lineWidth=selected?4:2;ctx.stroke();ctx.fillStyle=side?"#ffd0bd":"#d8efff";ctx.beginPath();ctx.arc(0,-size*.1,size*.25,0,Math.PI*2);ctx.fill();ctx.fillStyle=side?"#8f3028":"#164d78";ctx.fillRect(-size*.18,-size*.05,size*.36,size*.3);ctx.fillStyle="#fff";ctx.font=`bold ${Math.max(9,size*.27)}px sans-serif`;ctx.textAlign="center";ctx.fillText(classData[u.branch].icon,0,size*.08);ctx.fillStyle="#16120d";ctx.fillRect(-size*.42,size*.48,size*.84,4);ctx.fillStyle=side?"#e45a45":"#62d4a4";ctx.fillRect(-size*.42,size*.48,size*.84*(u.troops/u.maxTroops),4);ctx.fillStyle="#fff4d5";ctx.font=`${Math.max(8,size*.2)}px sans-serif`;ctx.fillText(u.name.slice(0,4),0,-size*.45);if(u.gauge>=100){ctx.strokeStyle="#ffe17b";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,size*.55,0,Math.PI*2);ctx.stroke()}ctx.restore()}
 accrueProduction();processSalary();render();
 setInterval(tick,10000);
 </script></body></html>
